@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iniciación a la Investigación en Enseñanza de Idiomas – UCAM</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ef;
+  --surface:#ffffff;
+  --card:#ffffff;
+  --card2:#f9f8f5;
+  --border:rgba(0,0,0,0.08);
+  --border2:rgba(0,0,0,0.14);
+  --a1:#1a5c96;
+  --a2:#217a4a;
+  --a3:#b56b10;
+  --a4:#7a2980;
+  --text:#18160f;
+  --muted:#706e67;
+  --muted2:#aaa;
+  --sh:0 1px 3px rgba(0,0,0,.05),0 4px 18px rgba(0,0,0,.07);
+  --sh2:0 8px 40px rgba(0,0,0,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;opacity:.022;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none;z-index:0;}
+
+/* ═══ TABS ═══ */
+.tema-tabs{position:sticky;top:0;z-index:60;background:rgba(245,243,239,.97);backdrop-filter:blur(16px);border-bottom:2px solid var(--border2);}
+.tema-tabs-inner{max-width:1200px;margin:0 auto;display:flex;padding:0 16px;overflow-x:auto;scrollbar-width:none;}
+.tema-tabs-inner::-webkit-scrollbar{display:none;}
+.tema-tab{flex-shrink:0;background:none;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:14px 14px;cursor:pointer;border-bottom:3px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap;}
+.tema-tab:hover{color:var(--text);}
+.tema-tab.active{color:var(--col,var(--a1));border-bottom-color:var(--col,var(--a1));}
+
+/* ═══ SECTION NAV ═══ */
+nav.sec-nav{position:sticky;top:48px;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);box-shadow:0 1px 0 var(--border);}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 16px;}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-btn{flex-shrink:0;background:none;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:11px 13px;cursor:pointer;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap;}
+.nav-btn:hover{color:var(--text);}
+.nav-btn.active{color:var(--col);border-bottom-color:var(--col);}
+
+/* ═══ PANELS ═══ */
+.tema-panel{display:none;}
+.tema-panel.active{display:block;}
+.page{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 24px 100px;}
+@media(max-width:600px){.page{padding:0 14px 80px;}}
+
+/* ═══ HEADER ═══ */
+header{text-align:center;padding:60px 0 50px;}
+.header-tag{font-size:9px;letter-spacing:5px;text-transform:uppercase;border:1px solid;display:inline-block;padding:4px 14px;margin-bottom:22px;animation:fadeUp .5s .1s both;}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:900;line-height:1.07;letter-spacing:-1.5px;animation:fadeUp .5s .2s both;}
+h1 em{font-style:italic;}
+.subtitle{margin-top:12px;font-size:10px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;animation:fadeUp .5s .3s both;}
+.hint{margin-top:14px;font-size:11px;color:var(--muted2);animation:fadeUp .5s .4s both;}
+
+/* ═══ SECTION ═══ */
+.section{margin-bottom:56px;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s;}
+.section.visible{opacity:1;transform:none;}
+.tema-panel.active .section{opacity:1;transform:none;}
+.section-label{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:18px;display:flex;align-items:center;gap:12px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.sub-label{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted2);margin:18px 0 12px;}
+
+/* ═══ INFO BOX ═══ */
+.info-box{padding:16px 20px;margin-bottom:18px;font-size:11.5px;line-height:1.8;color:var(--muted);border-left:3px solid;border-radius:0 6px 6px 0;}
+.info-box strong{color:var(--col);}
+
+/* ═══ CARD ═══ */
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:var(--sh);transition:transform .22s,box-shadow .22s;}
+.card:hover{transform:translateY(-2px);box-shadow:var(--sh2);}
+.card-head{padding:16px 20px 13px;display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--border);border-left:3px solid var(--col,var(--a1));}
+.card-icon{font-size:17px;flex-shrink:0;margin-top:2px;}
+.card-num{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--col);margin-bottom:3px;}
+.card-title{font-family:'Playfair Display',serif;font-size:.92rem;font-weight:700;line-height:1.25;color:var(--text);}
+.card-body{padding:4px 0;}
+
+/* ═══ GRID ═══ */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
+.wide{grid-column:1/-1;}
+@media(max-width:640px){.grid{grid-template-columns:1fr;}}
+
+/* ═══ ITEM / DRAWER ═══ */
+.item{display:flex;gap:10px;padding:10px 20px;cursor:pointer;border-bottom:1px solid rgba(0,0,0,.04);transition:background .16s;user-select:none;}
+.item:last-child{border-bottom:none;}
+.item:hover{background:rgba(0,0,0,.025);}
+.item.active{background:rgba(0,0,0,.035);}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--col);flex-shrink:0;margin-top:8px;transition:transform .2s;}
+.item.active .dot{transform:scale(1.8);}
+.item-inner{flex:1;}
+.lbl{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:var(--col);opacity:.9;display:block;margin-bottom:2px;font-weight:500;}
+.val{font-size:11px;color:var(--muted);line-height:1.45;}
+.chev{font-size:10px;color:var(--muted2);transition:transform .3s,color .2s;align-self:center;flex-shrink:0;}
+.item.active .chev{transform:rotate(180deg);color:var(--col);}
+.drawer{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1),opacity .28s;opacity:0;background:rgba(0,0,0,.02);border-left:2px solid var(--col);margin:0 20px;}
+.drawer.open{max-height:400px;opacity:1;}
+.drawer-inner{padding:12px 14px 15px;font-size:11.5px;line-height:1.75;color:var(--muted);}
+.drawer-inner strong{color:var(--col);font-weight:500;}
+.ex{margin-top:8px;font-size:10.5px;color:var(--muted2);font-style:italic;border-top:1px solid var(--border);padding-top:7px;}
+
+/* ═══ TOGGLE CARDS ═══ */
+.toggle-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;}
+@media(max-width:640px){.toggle-grid{grid-template-columns:1fr;}}
+.tc{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:18px;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s;}
+.tc:hover{transform:translateY(-2px);box-shadow:var(--sh);}
+.tc.open{border-color:var(--tcol);box-shadow:var(--sh);}
+.tc-top{display:flex;align-items:center;gap:9px;margin-bottom:6px;}
+.tc-dot{width:8px;height:8px;border-radius:50%;background:var(--tcol);flex-shrink:0;}
+.tc-name{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;color:var(--tcol);}
+.tc-sub{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted2);margin-bottom:7px;}
+.tc-short{font-size:11px;color:var(--muted);line-height:1.6;}
+.tc-expand{max-height:0;overflow:hidden;opacity:0;transition:max-height .38s,opacity .28s;font-size:11px;line-height:1.75;color:var(--muted);border-top:1px solid transparent;margin-top:0;}
+.tc.open .tc-expand{max-height:500px;opacity:1;border-top-color:var(--border);margin-top:12px;padding-top:12px;}
+
+/* ═══ FLOW ═══ */
+.flow{display:flex;flex-direction:column;border-radius:10px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--sh);}
+.flow-row{display:grid;grid-template-columns:72px 1fr;border-bottom:1px solid var(--border);cursor:pointer;transition:background .18s;background:var(--card);}
+.flow-row:last-child{border-bottom:none;}
+.flow-row:hover{background:var(--card2);}
+.flow-row.open{background:var(--card2);}
+.flow-num-col{padding:18px 10px;border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;}
+.flow-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--pcol);opacity:.18;line-height:1;transition:opacity .2s;}
+.flow-row:hover .flow-num,.flow-row.open .flow-num{opacity:.55;}
+.flow-step-lbl{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted2);}
+.flow-main{padding:16px 18px;}
+.flow-head{display:flex;align-items:baseline;gap:8px;}
+.flow-title{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--pcol);}
+.flow-tagline{font-size:11px;color:var(--muted);line-height:1.45;margin-top:3px;}
+.flow-chev{margin-left:auto;font-size:10px;color:var(--muted2);transition:transform .3s;align-self:center;flex-shrink:0;}
+.flow-row.open .flow-chev{transform:rotate(180deg);color:var(--pcol);}
+.flow-expand{max-height:0;overflow:hidden;opacity:0;transition:max-height .42s cubic-bezier(.4,0,.2,1),opacity .28s;margin:0 18px;}
+.flow-row.open .flow-expand{max-height:500px;opacity:1;margin-bottom:14px;}
+.flow-expand-inner{padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;line-height:1.8;color:var(--muted);}
+.flow-expand-inner strong{color:var(--pcol);}
+.flow-expand-inner ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:5px;}
+.flow-expand-inner li{padding-left:14px;position:relative;}
+.flow-expand-inner li::before{content:'→';position:absolute;left:0;color:var(--pcol);opacity:.5;font-size:9px;top:3px;}
+
+/* ═══ COMPARE TABLE ═══ */
+.ctable{width:100%;border-collapse:collapse;font-size:11.5px;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:var(--sh);}
+.ctable th{padding:10px 14px;text-align:left;font-size:9px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid var(--border2);font-weight:500;background:var(--card2);}
+.ctable th:first-child{color:var(--muted);}
+.ctable td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top;line-height:1.55;}
+.ctable tr:last-child td{border-bottom:none;}
+.ctable td:first-child{color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:500;}
+.ctable tr:hover td{background:rgba(0,0,0,.02);}
+
+/* ═══ FUNC COLS ═══ */
+.func-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:640px){.func-grid{grid-template-columns:1fr;}}
+.func-col{background:var(--card2);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:var(--sh);}
+.func-col-head{padding:13px 16px;border-bottom:1px solid var(--border);border-left:3px solid var(--fcol);}
+.func-col-lbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--fcol);margin-bottom:2px;}
+.func-col-title{font-family:'Playfair Display',serif;font-size:.87rem;font-weight:700;color:var(--text);}
+.func-col-body{padding:4px 0;}
+.func-item{padding:9px 16px;border-bottom:1px solid rgba(0,0,0,.04);font-size:11px;color:var(--muted);line-height:1.5;display:flex;gap:7px;align-items:flex-start;}
+.func-item:last-child{border-bottom:none;}
+.func-dot{color:var(--fcol);flex-shrink:0;font-weight:700;margin-top:1px;}
+
+/* ═══ SCHEMA ═══ */
+.schema-box{background:var(--card2);border:1px solid var(--border);border-left:3px solid var(--col);border-radius:0 8px 8px 0;padding:14px 16px;margin-bottom:12px;}
+.schema-title{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--col);margin-bottom:8px;font-weight:500;}
+.schema-list{list-style:none;display:flex;flex-direction:column;gap:5px;}
+.schema-list li{font-size:11.5px;color:var(--muted);padding-left:14px;position:relative;line-height:1.5;}
+.schema-list li::before{content:'→';position:absolute;left:0;color:var(--col);font-size:9px;top:3px;opacity:.6;}
+.schema-list li b{color:var(--text);}
+
+/* ═══ QUOTE BOX ═══ */
+.quote-box{background:var(--card2);border-left:3px solid var(--col);border-radius:0 8px 8px 0;padding:14px 16px;margin-bottom:12px;}
+.quote-text{font-family:'Playfair Display',serif;font-size:.9rem;font-style:italic;color:var(--text);line-height:1.55;margin-bottom:5px;}
+.quote-author{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--col);}
+
+/* ═══ QUIZ ═══ */
+.quiz-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--sh2);}
+.quiz-head{padding:18px 22px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:13px;}
+.quiz-head-icon{font-size:20px;}
+.q-num{font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:3px;}
+.q-title{font-family:'Playfair Display',serif;font-size:.97rem;font-weight:700;color:var(--text);}
+.quiz-body{padding:26px 26px 30px;}
+@media(max-width:600px){.quiz-body{padding:18px 16px 22px;}}
+.quiz-pbar{height:2px;background:var(--border);margin-bottom:24px;border-radius:2px;overflow:hidden;}
+.quiz-pfill{height:100%;border-radius:2px;transition:width .4s;}
+.quiz-ptxt{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:18px;}
+.quiz-q-txt{font-family:'Playfair Display',serif;font-size:1.05rem;line-height:1.45;margin-bottom:22px;color:var(--text);}
+.quiz-opts{display:flex;flex-direction:column;gap:9px;margin-bottom:24px;}
+.quiz-opt{background:rgba(0,0,0,.025);border:1px solid var(--border);border-radius:7px;padding:12px 15px;font-size:11.5px;color:var(--muted);cursor:pointer;transition:background .16s,border-color .16s,color .16s;text-align:left;font-family:'DM Mono',monospace;line-height:1.5;}
+.quiz-opt:hover:not(:disabled){background:rgba(0,0,0,.05);border-color:var(--col);color:var(--text);}
+.quiz-opt.correct{background:rgba(33,122,74,.08);border-color:var(--a2);color:#155532;}
+.quiz-opt.wrong{background:rgba(180,40,40,.07);border-color:#b42828;color:#8b1a1a;}
+.quiz-opt:disabled{cursor:default;}
+.quiz-fb{font-size:11.5px;line-height:1.7;color:var(--muted);padding:12px 14px;margin-bottom:18px;display:none;border-radius:6px;border-left:2px solid var(--col);background:rgba(0,0,0,.03);}
+.quiz-fb.show{display:block;}
+.quiz-fb strong{color:var(--col);}
+.quiz-btn{background:none;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:10px 22px;cursor:pointer;transition:background .2s,color .2s;border-radius:6px;border:1px solid var(--col);color:var(--col);}
+.quiz-btn:hover:not(:disabled){background:var(--col);color:#fff;}
+.quiz-btn:disabled{opacity:.3;cursor:default;}
+.quiz-result{text-align:center;display:none;padding:16px 0 4px;}
+.quiz-result.show{display:block;}
+.quiz-score{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;line-height:1;}
+.quiz-score-lbl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin:8px 0 16px;}
+.quiz-score-msg{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:22px;}
+.quiz-restart{background:none;border:1px solid var(--a1);color:var(--a1);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:10px 24px;cursor:pointer;border-radius:6px;transition:background .2s,color .2s;}
+.quiz-restart:hover{background:var(--a1);color:#fff;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+
+/* ═══ TEST FINAL ═══ */
+.tf-hero{text-align:center;padding:56px 0 44px;}
+.tf-tag{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:#c0392b;border:1px solid #c0392b;display:inline-block;padding:4px 14px;margin-bottom:20px;animation:fadeUp .5s .1s both;}
+.tf-h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:900;line-height:1.08;letter-spacing:-1px;animation:fadeUp .5s .2s both;color:var(--text);}
+.tf-h1 em{font-style:italic;color:#c0392b;}
+.tf-sub{margin-top:10px;font-size:10px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;animation:fadeUp .5s .3s both;}
+.tf-selector{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px 24px;box-shadow:var(--sh2);margin-bottom:28px;}
+.tf-sel-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:6px;}
+.tf-sel-sub{font-size:11px;color:var(--muted);margin-bottom:22px;line-height:1.6;}
+.tf-mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px;}
+@media(max-width:500px){.tf-mode-grid{grid-template-columns:1fr;}}
+.tf-mode-opt{border:2px solid var(--border);border-radius:10px;padding:18px 10px;text-align:center;cursor:pointer;transition:border-color .18s,background .18s;}
+.tf-mode-opt:hover{border-color:#c0392b;}
+.tf-mode-opt.sel{border-color:#c0392b;background:rgba(192,57,43,.05);}
+.tf-mode-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:#c0392b;line-height:1;}
+.tf-mode-lbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:3px;}
+.tf-mode-desc{font-size:10px;color:var(--muted2);margin-top:4px;}
+.tf-start-btn{width:100%;padding:14px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;background:#c0392b;color:#fff;border:none;border-radius:8px;cursor:pointer;transition:opacity .2s;}
+.tf-start-btn:hover{opacity:.88;}
+.tf-review-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 24px;box-shadow:var(--sh);margin-bottom:28px;}
+.tf-review-title{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#c0392b;margin-bottom:6px;font-weight:500;}
+.tf-review-info{font-size:11.5px;color:var(--muted);margin-bottom:14px;line-height:1.6;}
+.tf-review-btn{padding:10px 20px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;background:none;border:1px solid #c0392b;color:#c0392b;border-radius:6px;cursor:pointer;transition:background .2s,color .2s;}
+.tf-review-btn:hover:not(:disabled){background:#c0392b;color:#fff;}
+.tf-review-btn:disabled{opacity:.3;cursor:default;}
+.tf-quiz-wrap{display:none;}
+.tf-quiz-wrap.active{display:block;}
+.tf-selector-wrap{display:block;}
+.tf-selector-wrap.hidden{display:none;}
+.tf-results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0;}
+@media(max-width:500px){.tf-results-grid{grid-template-columns:1fr;}}
+.tf-rstat{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;}
+.tf-rstat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;line-height:1;}
+.tf-rstat-lbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:3px;}
+.tf-rstat.green .tf-rstat-num{color:var(--a2);}
+.tf-rstat.red .tf-rstat-num{color:#c0392b;}
+.tf-rstat.blue .tf-rstat-num{color:var(--a1);}
+.tf-act-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+@media(max-width:480px){.tf-act-row{grid-template-columns:1fr;}}
+.tf-act-btn{padding:13px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;border-radius:7px;cursor:pointer;transition:opacity .18s;border:none;display:flex;align-items:center;justify-content:center;gap:6px;}
+.tf-act-btn:hover{opacity:.85;}
+.tf-act-retry{background:#c0392b;color:#fff;}
+.tf-act-review{background:var(--a3);color:#fff;}
+.tf-act-home{background:var(--card);color:var(--text);border:1px solid var(--border);}
+.failed-list-tf{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;box-shadow:var(--sh);}
+.failed-list-title{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#c0392b;margin-bottom:14px;font-weight:500;}
+.failed-item-tf{padding:10px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.5;}
+.failed-item-tf:last-child{border-bottom:none;}
+.failed-item-q{font-weight:600;color:var(--text);margin-bottom:3px;font-size:12px;}
+.failed-item-a{color:var(--a2);font-size:11px;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ TEMA TABS ═══════════════ -->
+<div class="tema-tabs">
+  <div class="tema-tabs-inner">
+    <button class="tema-tab active" style="--col:var(--a1)" onclick="switchTema('t1',this)">U1 — Fases</button>
+    <button class="tema-tab" style="--col:var(--a2)" onclick="switchTema('t2',this)">U2 — Tipos</button>
+    <button class="tema-tab" style="--col:var(--a3)" onclick="switchTema('t3',this)">U3 — Cualitativo</button>
+    <button class="tema-tab" style="--col:var(--a4)" onclick="switchTema('t4',this)">U4 — Cuantitativo</button>
+    <button class="tema-tab" style="--col:#c0392b" onclick="switchTema('tf',this)">🎯 Test Final</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     UNIDAD 1 — Fases del proceso de investigación
+════════════════════════════════════════════ -->
+<div class="tema-panel active" id="panel-t1" style="--col:var(--a1)">
+  <nav class="sec-nav" id="nav-t1">
+    <div class="nav-inner">
+      <button class="nav-btn active" style="--col:var(--a1)" onclick="scrollSec('s1-intro',this,'nav-t1')">Introducción</button>
+      <button class="nav-btn" style="--col:var(--a1)" onclick="scrollSec('s1-fases',this,'nav-t1')">Fases</button>
+      <button class="nav-btn" style="--col:var(--a1)" onclick="scrollSec('s1-partes',this,'nav-t1')">Partes</button>
+      <button class="nav-btn" style="--col:var(--a1)" onclick="scrollSec('s1-hipotesis',this,'nav-t1')">Hipótesis</button>
+      <button class="nav-btn" style="--col:var(--a1)" onclick="scrollSec('s1-apa',this,'nav-t1')">APA</button>
+      <button class="nav-btn" style="--col:var(--a1)" onclick="scrollSec('s1-quiz',this,'nav-t1')">Test U1</button>
+    </div>
+  </nav>
+  <div class="page">
+    <header>
+      <div class="header-tag" style="color:var(--a1);border-color:var(--a1)">Unidad 1</div>
+      <h1 style="color:var(--text)">Fases del <em style="color:var(--a1)">proceso</em><br>de investigación</h1>
+      <p class="subtitle">Fases · Partes · Hipótesis · Referencias APA</p>
+      <p class="hint">Haz clic en cualquier elemento para expandirlo</p>
+    </header>
+
+    <!-- INTRO -->
+    <div class="section" id="s1-intro">
+      <div class="section-label">01 — Introducción</div>
+      <div class="info-box" style="background:rgba(26,92,150,.05);border-left-color:var(--a1)">
+        Un trabajo de investigación se estructura en una serie de fases o etapas por las que el investigador va pasando de manera <strong>sistemática</strong> con la finalidad de resolver un problema de investigación. Es importante distinguir las <strong>fases del proceso</strong> de las <strong>partes de un artículo</strong>: no siempre se corresponden directamente.
+      </div>
+    </div>
+
+    <!-- FASES -->
+    <div class="section" id="s1-fases">
+      <div class="section-label">02 — Las 8 fases del proceso de investigación</div>
+      <div class="flow" style="--pcol:var(--a1)">
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">1</div><div class="flow-step-lbl">Fase</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Idea de investigación</div><div class="flow-chev">▾</div></div><div class="flow-tagline">El punto de partida: curiosidad o necesidad detectada</div>
+          <div class="flow-expand"><div class="flow-expand-inner">El investigador se propone indagar sobre un aspecto determinado que le despierta <strong>curiosidad</strong> o del que ha observado una <strong>necesidad en la literatura previa</strong>.</div></div></div>
+        </div>
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">2</div><div class="flow-step-lbl">Fase</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Búsqueda y revisión bibliográfica</div><div class="flow-chev">▾</div></div><div class="flow-tagline">Documentación exhaustiva y detección de lagunas</div>
+          <div class="flow-expand"><div class="flow-expand-inner">El investigador se documenta sobre el tema y examina estudios previos. Este paso garantiza que el tema sea <strong>relevante</strong> y no haya sido investigado previamente en profundidad. Permite detectar <strong>lagunas</strong> que orientarán la nueva investigación.</div></div></div>
+        </div>
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">3</div><div class="flow-step-lbl">Fase</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Objetivos, preguntas o hipótesis</div><div class="flow-chev">▾</div></div><div class="flow-tagline">Concretar y delimitar el problema a explorar</div>
+          <div class="flow-expand"><div class="flow-expand-inner">Tras revisar la literatura, el investigador puede <strong>concretar y delimitar</strong> el problema que desea explorar, así como los objetivos de su investigación.</div></div></div>
+        </div>
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">4</div><div class="flow-step-lbl">Fase</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Diseño de la investigación</div><div class="flow-chev">▾</div></div><div class="flow-tagline">Enfoque, instrumentos, participantes, variables</div>
+          <div class="flow-expand"><div class="flow-expand-inner">El investigador decide el mejor enfoque: <strong>cuantitativo, cualitativo o mixto</strong>; los instrumentos para recabar datos; los sujetos participantes; y las variables que se estudiarán.</div></div></div>
+        </div>
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">5</div><div class="flow-step-lbl">Fase</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Recogida de datos</div><div class="flow-chev">▾</div></div><div class="flow-tagline">Aplicación del instrumento de investigación</div>
+          <div class="flow-expand"><div class="flow-expand-inner">Aplicación del instrumento de investigación propiamente dicho: <strong>cuestionario, entrevista, pre-test/post-test</strong>, etc.</div></div></div>
+        </div>
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">6</div><div class="flow-step-lbl">Fase</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Análisis de los datos</div><div class="flow-chev">▾</div></div><div class="flow-tagline">Estadística (cuantitativo) o interpretación (cualitativo)</div>
+          <div class="flow-expand"><div class="flow-expand-inner">Depende del enfoque: si es <strong>cuantitativo</strong>, el análisis se basa en pruebas estadísticas; si es <strong>cualitativo</strong>, el investigador unifica, interpreta y categoriza los datos.</div></div></div>
+        </div>
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">7</div><div class="flow-step-lbl">Fase</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Conclusiones</div><div class="flow-chev">▾</div></div><div class="flow-tagline">Reflexión, implicaciones y aportaciones</div>
+          <div class="flow-expand"><div class="flow-expand-inner">El investigador reflexiona sobre las distintas partes del proceso y, teniendo en cuenta la literatura previa, extrae <strong>conclusiones e implicaciones</strong> derivadas de los resultados obtenidos.</div></div></div>
+        </div>
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">8</div><div class="flow-step-lbl">Fase</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Redacción y difusión</div><div class="flow-chev">▾</div></div><div class="flow-tagline">Artículo científico con secciones comunes</div>
+          <div class="flow-expand"><div class="flow-expand-inner">Las distintas partes del proceso quedan redactadas en un <strong>artículo científico</strong> con secciones comunes en la mayoría de disciplinas.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARTES -->
+    <div class="section" id="s1-partes">
+      <div class="section-label">03 — Partes de un trabajo de investigación</div>
+      <div class="grid" style="--col:var(--a1)">
+        <div class="card" style="--col:var(--a1)">
+          <div class="card-head"><div class="card-icon">📄</div><div><div class="card-num">Sección 1</div><div class="card-title">La Introducción</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-intro"><div class="dot" style="background:var(--a1)"></div><div class="item-inner"><span class="lbl" style="color:var(--a1)">¿Qué debe incluir?</span><span class="val">Relevancia, problema, objetivo general y contribución</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-intro" style="border-left-color:var(--a1)"><div class="drawer-inner">Una buena introducción debe incluir: <strong>(1)</strong> La relevancia y alcance del tema, relacionando el estudio con investigaciones previas. <strong>(2)</strong> El problema de investigación y su justificación. <strong>(3)</strong> Un breve resumen del objetivo general. <strong>(4)</strong> La contribución del estudio a la literatura existente.</div></div>
+          </div>
+        </div>
+        <div class="card" style="--col:var(--a1)">
+          <div class="card-head"><div class="card-icon">📚</div><div><div class="card-num">Sección 2</div><div class="card-title">Marco Teórico / Revisión de literatura</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-marco"><div class="dot" style="background:var(--a1)"></div><div class="item-inner"><span class="lbl" style="color:var(--a1)">Contenidos del marco</span><span class="val">Relevancia, fundamentación teórica y revisión crítica</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-marco" style="border-left-color:var(--a1)"><div class="drawer-inner">El marco teórico contiene: <strong>(1)</strong> Relevancia y pertinencia del tema. <strong>(2)</strong> Fundamentación teórica, incluyendo trabajos relevantes agrupados por temas. <strong>(3)</strong> Revisión crítica de resultados de estudios relacionados, mostrando no solo aspectos positivos sino también <strong>carencias</strong> que llevan al investigador a plantear su trabajo de una determinada manera.</div></div>
+          </div>
+        </div>
+        <div class="card" style="--col:var(--a1)">
+          <div class="card-head"><div class="card-icon">🔬</div><div><div class="card-num">Sección 3</div><div class="card-title">Metodología</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-metod"><div class="dot" style="background:var(--a1)"></div><div class="item-inner"><span class="lbl" style="color:var(--a1)">Componentes clave</span><span class="val">Diseño · Muestra · Instrumentos · Procedimiento</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-metod" style="border-left-color:var(--a1)"><div class="drawer-inner">La metodología debe informar con <strong>alto nivel de detalle</strong> del procedimiento. Los estudios deben ser <strong>replicables</strong>. Incluye: <strong>(1)</strong> Diseño del estudio. <strong>(2)</strong> Muestra: descripción de participantes. <strong>(3)</strong> Técnicas de recogida de datos e instrumentos. <strong>(4)</strong> Procedimiento: información detallada de cada paso.</div></div>
+          </div>
+        </div>
+        <div class="card" style="--col:var(--a1)">
+          <div class="card-head"><div class="card-icon">📊</div><div><div class="card-num">Secciones 4–7</div><div class="card-title">Resultados · Discusión · Conclusiones · Referencias</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-result"><div class="dot" style="background:var(--a1)"></div><div class="item-inner"><span class="lbl" style="color:var(--a1)">Resultados</span><span class="val">Solo datos, sin juicios de valor ni conexión con teorías</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-result" style="border-left-color:var(--a1)"><div class="drawer-inner">El investigador se limita a <strong>presentar lo que ha obtenido</strong>, sin emitir juicios de valor ni conectar los datos con estudios previos o teorías.</div></div>
+            <div class="item" data-drawer="d-discus"><div class="dot" style="background:var(--a1)"></div><div class="item-inner"><span class="lbl" style="color:var(--a1)">Discusión</span><span class="val">Conectar datos con teorías y resultados previos</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-discus" style="border-left-color:var(--a1)"><div class="drawer-inner">El investigador <strong>conecta los datos obtenidos</strong> con teorías del marco teórico y con resultados de otros investigadores. En algunos artículos va unida a los resultados.</div></div>
+            <div class="item" data-drawer="d-conclu"><div class="dot" style="background:var(--a1)"></div><div class="item-inner"><span class="lbl" style="color:var(--a1)">Conclusiones</span><span class="val">Contribuciones, limitaciones y futuras líneas</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-conclu" style="border-left-color:var(--a1)"><div class="drawer-inner">La última sección recoge las <strong>contribuciones más significativas</strong>, reconoce las <strong>limitaciones</strong> del estudio y propone <strong>futuras líneas de investigación</strong>.</div></div>
+            <div class="item" data-drawer="d-ref"><div class="dot" style="background:var(--a1)"></div><div class="item-inner"><span class="lbl" style="color:var(--a1)">Referencias bibliográficas</span><span class="val">Solo los trabajos citados en el texto (≠ bibliografía)</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-ref" style="border-left-color:var(--a1)"><div class="drawer-inner">La <strong>lista de referencias</strong> incluye ÚNICAMENTE los trabajos citados en el artículo. La <strong>bibliografía</strong> contiene todos los documentos consultados. En el TFM solo se incluye la lista de referencias. El formato más común es <strong>APA</strong>.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HIPÓTESIS -->
+    <div class="section" id="s1-hipotesis">
+      <div class="section-label">04 — Objetivos, Preguntas e Hipótesis</div>
+      <div class="info-box" style="background:rgba(26,92,150,.05);border-left-color:var(--a1)">
+        Estos tres elementos hacen referencia al mismo concepto: <strong>lo que el investigador pretende conseguir</strong> con su investigación. Su formulación sigue pautas distintas.
+      </div>
+      <div class="toggle-grid">
+        <div class="tc" style="--tcol:var(--a1)" onclick="toggleTC(this)">
+          <div class="tc-top"><div class="tc-dot"></div><div class="tc-name">Objetivo</div></div>
+          <div class="tc-sub">Oración con verbo de acción</div>
+          <div class="tc-short">Expresa el propósito del estudio. Verbos: examinar, describir, comprobar, medir, desarrollar…</div>
+          <div class="tc-expand">Deben ser <strong>claramente observables y mensurables</strong>. Se usan verbos de acción: examinar, replicar, proponer, describir, comprobar, medir, etc. Suele haber un <strong>objetivo general</strong> (propósito principal) y varios <strong>objetivos específicos</strong> (aspectos concretos y observables).<br><br><em>Ej: "Comprobar la efectividad del uso de la L1 para el aprendizaje de terminología especializada."</em></div>
+        </div>
+        <div class="tc" style="--tcol:var(--a2)" onclick="toggleTC(this)">
+          <div class="tc-top"><div class="tc-dot"></div><div class="tc-name">Pregunta de investigación</div></div>
+          <div class="tc-sub">Interrogante que hay que responder</div>
+          <div class="tc-short">El investigador se plantea una pregunta que los resultados deben responder.</div>
+          <div class="tc-expand">La pregunta de investigación es un <strong>interrogante</strong> que el investigador se plantea y que debe responder con los resultados obtenidos.<br><br><em>Ej: "¿Es efectivo el uso de la L1 en el aula para el aprendizaje de la terminología especializada?"</em></div>
+        </div>
+        <div class="tc" style="--tcol:var(--a3)" onclick="toggleTC(this)">
+          <div class="tc-top"><div class="tc-dot"></div><div class="tc-name">Hipótesis nula</div></div>
+          <div class="tc-sub">Niega la relación entre variables</div>
+          <div class="tc-short">Asume que el tratamiento no tendrá ningún efecto. Se rechaza si hay evidencia en contra.</div>
+          <div class="tc-expand">La hipótesis nula <strong>niega o refuta</strong> la relación entre variables. Muchos estudios parten de ella asumiendo que la variable independiente no tendrá efecto. Si se obtiene evidencia de que sí lo hay, <strong>se rechaza la nula y se acepta la alternativa</strong>.<br><br><em>Ej: "El uso de imágenes a la hora de introducir vocabulario NO tendrá ningún efecto en el aprendizaje."</em></div>
+        </div>
+        <div class="tc" style="--tcol:var(--a4)" onclick="toggleTC(this)">
+          <div class="tc-top"><div class="tc-dot"></div><div class="tc-name">Hipótesis alternativa</div></div>
+          <div class="tc-sub">Afirma una relación entre variables</div>
+          <div class="tc-short">Plantea que el tratamiento sí producirá un efecto en las variables estudiadas.</div>
+          <div class="tc-expand">La hipótesis alternativa <strong>afirma una relación</strong> entre las variables a estudiar. Para ser válida debe ser: <strong>simple y precisa</strong>, con relación clara y verosímil, <strong>observable y medible</strong>, y relacionada con técnicas disponibles para probarla.<br><br><em>Ej: "El uso de imágenes a la hora de introducir vocabulario tendrá un efecto positivo en el aprendizaje."</em></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APA -->
+    <div class="section" id="s1-apa">
+      <div class="section-label">05 — Formato de referencias APA</div>
+      <div class="info-box" style="background:rgba(26,92,150,.05);border-left-color:var(--a1)">
+        El formato más común en el ámbito de enseñanza de lenguas es el <strong>formato APA</strong>. Las referencias aparecen <strong>en el texto</strong> (autor, año) y al <strong>final del trabajo</strong> en una lista completa.
+      </div>
+      <div class="grid" style="--col:var(--a1)">
+        <div class="card wide" style="--col:var(--a1)">
+          <div class="card-head"><div class="card-icon">📑</div><div><div class="card-num">Formatos APA principales</div><div class="card-title">Cómo citar según el tipo de fuente</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-apa1"><div class="dot" style="background:var(--a1)"></div><div class="item-inner"><span class="lbl" style="color:var(--a1)">Artículo en revista impresa</span><span class="val">Apellido, A. (AÑO). Título. Revista, volumen(número), pp–pp.</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-apa1" style="border-left-color:var(--a1)"><div class="drawer-inner"><strong>Formato:</strong> Apellido, A. (AÑO). Título del artículo. <em>Nombre de la revista en cursiva</em>, volumen(número), página inicial–página final.<br><br><strong>Ejemplo:</strong> Pennington, M. C. (1998). The teachability of phonology in adulthood: A reexamination. <em>International Review of Applied Linguistics</em>, 36(4), 323-341.</div></div>
+            <div class="item" data-drawer="d-apa2"><div class="dot" style="background:var(--a1)"></div><div class="item-inner"><span class="lbl" style="color:var(--a1)">Artículo en revista electrónica</span><span class="val">Igual que impresa + DOI o URL al final</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-apa2" style="border-left-color:var(--a1)"><div class="drawer-inner"><strong>Ejemplo:</strong> McCrocklin, S. (2016). Pronunciation learner autonomy: The potential of Automatic Speech Recognition. <em>System</em>, (57), 25-42. https://doi.org/10.1016/j.system.2015.12.013</div></div>
+            <div class="item" data-drawer="d-apa3"><div class="dot" style="background:var(--a1)"></div><div class="item-inner"><span class="lbl" style="color:var(--a1)">Libro</span><span class="val">Apellido, A. (AÑO). Título en cursiva. Editorial.</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-apa3" style="border-left-color:var(--a1)"><div class="drawer-inner"><strong>Ejemplo:</strong> Krashen, S. (1985). <em>The input hypothesis: Issues and implications</em>. Pergamon.</div></div>
+            <div class="item" data-drawer="d-apa4"><div class="dot" style="background:var(--a1)"></div><div class="item-inner"><span class="lbl" style="color:var(--a1)">Capítulo de libro</span><span class="val">Autor. (AÑO). Título capítulo. En Editor (Ed.), Libro (pp. xx–xx). Editorial.</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-apa4" style="border-left-color:var(--a1)"><div class="drawer-inner"><strong>Ejemplo:</strong> Stockwell, G., y Tanaka-Ellis, N. (2012). Diversity in environments. En G. Stockwell (Ed.), <em>Computer-Assisted Language Learning</em> (pp. 71-89). Cambridge University Press.<br><br><strong>OJO:</strong> Solo el título del libro va en cursiva, no el título del capítulo.</div></div>
+            <div class="item" data-drawer="d-apa5"><div class="dot" style="background:var(--a1)"></div><div class="item-inner"><span class="lbl" style="color:var(--a1)">Cita en texto (paráfrasis)</span><span class="val">(Apellido, AÑO) — sin inicial del nombre</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-apa5" style="border-left-color:var(--a1)"><div class="drawer-inner">Aunque se parafrasee la idea con palabras propias, <strong>siempre hay que citar la fuente</strong>. La cita en texto incluye solo el <strong>apellido</strong> y el <strong>año</strong> entre paréntesis, sin inicial del nombre.<br><br><strong>Correcto:</strong> idea idea idea idea (Anthony, 2015).<br><strong>Incorrecto:</strong> idea idea idea idea (Anthony, M., 2015).</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ U1 -->
+    <div class="section" id="s1-quiz">
+      <div class="section-label">06 — Test de autoevaluación</div>
+      <div class="quiz-wrap">
+        <div class="quiz-head" style="border-left:3px solid var(--a1)">
+          <div class="quiz-head-icon">✏️</div>
+          <div><div class="q-num" style="color:var(--a1)">Test · Unidad 1</div><div class="q-title">Fases del proceso de investigación — 10 preguntas</div></div>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-pbar"><div class="quiz-pfill" id="q1-fill" style="background:var(--a1);width:0%"></div></div>
+          <div class="quiz-ptxt" id="q1-prog">Pregunta 1 de 10</div>
+          <div class="quiz-q-txt" id="q1-q"></div>
+          <div class="quiz-opts" id="q1-opts"></div>
+          <div class="quiz-fb" id="q1-fb" style="border-left-color:var(--a1)"></div>
+          <button class="quiz-btn" id="q1-next" style="border-color:var(--a1);color:var(--a1)" onclick="nextQ('q1')" disabled>Siguiente →</button>
+          <div class="quiz-result" id="q1-result">
+            <div class="quiz-score" id="q1-score" style="color:var(--a1)"></div>
+            <div class="quiz-score-lbl">Puntuación final</div>
+            <div class="quiz-score-msg" id="q1-msg"></div>
+            <button class="quiz-restart" style="border-color:var(--a1);color:var(--a1)" onclick="restartQ('q1')">↺ Repetir test</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     UNIDAD 2 — La investigación en el aula de idiomas
+════════════════════════════════════════════ -->
+<div class="tema-panel" id="panel-t2" style="--col:var(--a2)">
+  <nav class="sec-nav" id="nav-t2">
+    <div class="nav-inner">
+      <button class="nav-btn active" style="--col:var(--a2)" onclick="scrollSec('s2-tipos',this,'nav-t2')">Tipos básicos</button>
+      <button class="nav-btn" style="--col:var(--a2)" onclick="scrollSec('s2-variables',this,'nav-t2')">Variables</button>
+      <button class="nav-btn" style="--col:var(--a2)" onclick="scrollSec('s2-cuanti',this,'nav-t2')">Cuantitativa</button>
+      <button class="nav-btn" style="--col:var(--a2)" onclick="scrollSec('s2-cuali',this,'nav-t2')">Cualitativa</button>
+      <button class="nav-btn" style="--col:var(--a2)" onclick="scrollSec('s2-accion',this,'nav-t2')">Inv.-Acción</button>
+      <button class="nav-btn" style="--col:var(--a2)" onclick="scrollSec('s2-caso',this,'nav-t2')">Otros tipos</button>
+      <button class="nav-btn" style="--col:var(--a2)" onclick="scrollSec('s2-quiz',this,'nav-t2')">Test U2</button>
+    </div>
+  </nav>
+  <div class="page">
+    <header>
+      <div class="header-tag" style="color:var(--a2);border-color:var(--a2)">Unidad 2</div>
+      <h1>La investigación en el <em style="color:var(--a2)">aula</em><br>de idiomas</h1>
+      <p class="subtitle">Tipos · Variables · Enfoques · Inv.-Acción · Estudio de caso</p>
+      <p class="hint">Haz clic en cualquier elemento para expandirlo</p>
+    </header>
+
+    <!-- TIPOS BÁSICOS -->
+    <div class="section" id="s2-tipos">
+      <div class="section-label">01 — Tipos básicos de investigación según su finalidad</div>
+      <div class="toggle-grid">
+        <div class="tc" style="--tcol:var(--a1)" onclick="toggleTC(this)">
+          <div class="tc-top"><div class="tc-dot"></div><div class="tc-name">Investigación básica o teórica</div></div>
+          <div class="tc-sub">Modelos teóricos abstractos</div>
+          <div class="tc-short">Elabora modelos que expliquen los procesos de enseñanza-aprendizaje.</div>
+          <div class="tc-expand">Elabora <strong>modelos teóricos abstractos</strong> que expliquen los procesos de enseñanza aprendizaje.<br><br><em>Ej: Hipótesis del Input de Krashen.</em></div>
+        </div>
+        <div class="tc" style="--tcol:var(--a2)" onclick="toggleTC(this)">
+          <div class="tc-top"><div class="tc-dot"></div><div class="tc-name">Investigación aplicada</div></div>
+          <div class="tc-sub">Pone en práctica modelos teóricos</div>
+          <div class="tc-short">Aplica los modelos teóricos en distintos campos de la educación de forma empírica.</div>
+          <div class="tc-expand">Pone en práctica los diferentes modelos teóricos en distintos campos de la educación.<br><br><em>Ej: Intentar probar empíricamente la validez de la Hipótesis del Input en un determinado grupo de sujetos.</em></div>
+        </div>
+        <div class="tc" style="--tcol:var(--a3)" onclick="toggleTC(this)">
+          <div class="tc-top"><div class="tc-dot"></div><div class="tc-name">Investigación práctica</div></div>
+          <div class="tc-sub">Aúna teoría y práctica en el aula</div>
+          <div class="tc-short">Explica lo que realmente ocurre en clase o mejora una situación/problema concreto.</div>
+          <div class="tc-expand">Aúna los beneficios de los dos tipos anteriores y los explota en <strong>situaciones concretas del aula</strong>. Se propone explicar lo que realmente ocurre en clase o mejorar una situación o problema.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VARIABLES -->
+    <div class="section" id="s2-variables">
+      <div class="section-label">02 — Variables en la investigación de aula</div>
+      <div class="info-box" style="background:rgba(33,122,74,.05);border-left-color:var(--a2)">
+        Las <strong>variables</strong> son factores que influyen directa o indirectamente en los procesos de enseñanza y aprendizaje.
+      </div>
+      <div class="sub-label">Tipos de variables</div>
+      <table class="ctable">
+        <thead><tr><th>Tipo</th><th style="color:var(--a2)">Definición</th><th style="color:var(--a3)">Ejemplos</th></tr></thead>
+        <tbody>
+          <tr><td>Contexto</td><td>Las relativas a profesores y alumnos en su entorno</td><td>Clase social, ambiente familiar, contexto escolar</td></tr>
+          <tr><td>Presagio</td><td>Características individuales del alumnado y del profesorado</td><td>Alumno: edad inicio L2, lengua materna, motivación. Profesor: edad, género, personalidad</td></tr>
+          <tr><td>Proceso</td><td>Procesos didácticos en clase y de aprendizaje del alumnado</td><td>Estrategias didácticas, atención a destrezas, interacción profesor-alumno</td></tr>
+          <tr><td>Producto</td><td>Las relacionadas con los resultados obtenidos</td><td>Gramática, funciones, destrezas (listening, speaking, reading, writing), actitudes</td></tr>
+        </tbody>
+      </table>
+      <div class="sub-label" style="margin-top:20px">Variables del enfoque cuantitativo</div>
+      <div class="grid" style="--col:var(--a2)">
+        <div class="card" style="--col:var(--a2)">
+          <div class="card-head"><div class="card-icon">🔧</div><div><div class="card-num">Variable independiente</div><div class="card-title">La que el investigador manipula</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-vi"><div class="dot" style="background:var(--a2)"></div><div class="item-inner"><span class="lbl" style="color:var(--a2)">¿Qué es?</span><span class="val">La variable que manipulamos para estudiar sus efectos</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-vi" style="border-left-color:var(--a2)"><div class="drawer-inner">La variable que nosotros <strong>manipulamos</strong> para estudiar sus efectos. Supuestamente va a provocar un determinado cambio o mejora.<br><br><em>Ej: La instrucción de vocabulario a través de imágenes.</em></div></div>
+          </div>
+        </div>
+        <div class="card" style="--col:var(--a3)">
+          <div class="card-head"><div class="card-icon">📈</div><div><div class="card-num">Variable dependiente</div><div class="card-title">El efecto de la independiente</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-vd"><div class="dot" style="background:var(--a3)"></div><div class="item-inner"><span class="lbl" style="color:var(--a3)">¿Qué es?</span><span class="val">El efecto del tratamiento en el objeto de estudio</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-vd" style="border-left-color:var(--a3)"><div class="drawer-inner">El <strong>efecto</strong> de la variable independiente sobre el objeto de estudio. En la investigación en el aula, la variable dependiente por excelencia suele ser el <strong>rendimiento académico</strong>.<br><br><em>Ej: La mejora de vocabulario.</em></div></div>
+          </div>
+        </div>
+        <div class="card" style="--col:var(--a4)">
+          <div class="card-head"><div class="card-icon">⚠️</div><div><div class="card-num">Variable extraña</div><div class="card-title">Factores no controlables</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-ve"><div class="dot" style="background:var(--a4)"></div><div class="item-inner"><span class="lbl" style="color:var(--a4)">¿Qué es?</span><span class="val">Variables ajenas que pueden influir en la fiabilidad</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-ve" style="border-left-color:var(--a4)"><div class="drawer-inner">Variables <strong>ajenas al experimento</strong> que pueden influir en la fiabilidad de los resultados. No podemos controlarlas.<br><br><em>Ej: Motivación del estudiante, nivel de exposición al inglés fuera del aula, uso del traductor de Google en lugar del instrumento previsto.</em></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUANTITATIVA -->
+    <div class="section" id="s2-cuanti">
+      <div class="section-label">03 — Investigación cuantitativa</div>
+      <div class="info-box" style="background:rgba(33,122,74,.05);border-left-color:var(--a2)">
+        Recopila <strong>datos numéricos y cuantificables</strong> sobre las variables que se controlan. Los datos se analizan mediante <strong>técnicas estadísticas</strong>. Herramientas: tests con nota numérica, escalas tipo Likert, etc.
+      </div>
+      <div class="grid" style="--col:var(--a2)">
+        <div class="card" style="--col:var(--a2)">
+          <div class="card-head"><div class="card-icon">🧪</div><div><div class="card-num">Diseño experimental</div><div class="card-title">Grupo experimental y grupo control</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-gexp"><div class="dot" style="background:var(--a2)"></div><div class="item-inner"><span class="lbl" style="color:var(--a2)">Grupo experimental</span><span class="val">Recibe el tratamiento</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-gexp" style="border-left-color:var(--a2)"><div class="drawer-inner">Grupo de sujetos al que se <strong>administra el tratamiento</strong>. Se compara su resultado con el del grupo control para determinar si el tratamiento ha surtido efecto.</div></div>
+            <div class="item" data-drawer="d-gctrl"><div class="dot" style="background:var(--a2)"></div><div class="item-inner"><span class="lbl" style="color:var(--a2)">Grupo control</span><span class="val">No recibe el tratamiento · Sirve de referencia</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-gctrl" style="border-left-color:var(--a2)"><div class="drawer-inner">Grupo de sujetos al que <strong>no se aplica el tratamiento</strong> y se utiliza para analizar las posibles diferencias con respecto al grupo experimental.</div></div>
+          </div>
+        </div>
+        <div class="card" style="--col:var(--a3)">
+          <div class="card-head"><div class="card-icon">⚠️</div><div><div class="card-num">Limitaciones</div><div class="card-title">Enfoque cuantitativo</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-lim-cuanti"><div class="dot" style="background:var(--a3)"></div><div class="item-inner"><span class="lbl" style="color:var(--a3)">Problemas clave</span><span class="val">Explicación parcial · Baja validez situacional</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-lim-cuanti" style="border-left-color:var(--a3)"><div class="drawer-inner">• Se basa únicamente en datos numéricos que en ocasiones proporcionan una <strong>explicación parcial</strong>.<br>• Con frecuencia se asemeja más a una investigación "de laboratorio", por lo que la <strong>validez ecológica o situacional</strong> del experimento se ve mermada.<br>• Es necesario realizar <strong>análisis estadísticos</strong> para confirmar que una mejora es significativa.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUALITATIVA -->
+    <div class="section" id="s2-cuali">
+      <div class="section-label">04 — Investigación cualitativa y enfoque mixto</div>
+      <div class="func-grid">
+        <div class="func-col" style="--fcol:var(--a2)">
+          <div class="func-col-head"><div class="func-col-lbl">Cualitativa</div><div class="func-col-title">Interpretar y describir fenómenos</div></div>
+          <div class="func-col-body">
+            <div class="func-item"><span class="func-dot" style="color:var(--a2)">→</span><div>No cuantifica: <b>interpreta y describe</b> lo que sucede en el aula</div></div>
+            <div class="func-item"><span class="func-dot" style="color:var(--a2)">→</span><div>Naturaleza <b>interpretativa y subjetiva</b> del investigador</div></div>
+            <div class="func-item"><span class="func-dot" style="color:var(--a2)">→</span><div>Muestra más <b>reducida</b>; no manipula variables</div></div>
+            <div class="func-item"><span class="func-dot" style="color:var(--a2)">→</span><div>Instrumentos: entrevistas, observación, cuestionarios abiertos, informes</div></div>
+            <div class="func-item"><span class="func-dot" style="color:var(--a2)">→</span><div><b>Limitaciones:</b> subjetividad, muestra reducida, proceso muy laborioso</div></div>
+          </div>
+        </div>
+        <div class="func-col" style="--fcol:var(--a4)">
+          <div class="func-col-head"><div class="func-col-lbl">Mixta / Ecléctica</div><div class="func-col-title">Combina métodos cuali y cuanti</div></div>
+          <div class="func-col-body">
+            <div class="func-item"><span class="func-dot" style="color:var(--a4)">→</span><div>Combina <b>datos cualitativos y cuantitativos</b> en el mismo estudio</div></div>
+            <div class="func-item"><span class="func-dot" style="color:var(--a4)">→</span><div>Integra la <b>objetividad cuantitativa</b> con la <b>subjetividad cualitativa</b></div></div>
+            <div class="func-item"><span class="func-dot" style="color:var(--a4)">→</span><div>Mayor <b>fiabilidad y validez</b> que los métodos exclusivos</div></div>
+            <div class="func-item"><span class="func-dot" style="color:var(--a4)">→</span><div>Permite describir aspectos de la realidad que <b>necesitan ser matizados</b></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="sub-label" style="margin-top:20px">Comparativa: cuantitativo vs. cualitativo</div>
+      <table class="ctable">
+        <thead><tr><th>Aspecto</th><th style="color:var(--a2)">Cuantitativo</th><th style="color:var(--a4)">Cualitativo</th></tr></thead>
+        <tbody>
+          <tr><td>Base filosófica</td><td>Objetivista y realista: el mundo es una realidad objetiva</td><td>Subjetivista e idealista: cada persona concibe la realidad de forma diferente</td></tr>
+          <tr><td>Propósito</td><td>Descubrir leyes universales que gobiernan la sociedad y la conducta</td><td>Descubrir cómo interpreta la gente la realidad y cómo actúa según sus creencias</td></tr>
+          <tr><td>Las teorías</td><td>Racionales, elaboradas por científicos para explicar la realidad</td><td>Subjetivas y personales, emanan de los individuos</td></tr>
+          <tr><td>La investigación</td><td>Objetiva, experimental, basada en controles estadísticos</td><td>Cualitativa y etnográfica, basada en observación participativa</td></tr>
+        </tbody>
+      </table>
+      <div class="quote-box" style="--col:var(--a2);margin-top:16px">
+        <div class="quote-text">"No podemos achacarle a este paradigma deficiencias y limitaciones en lo que no explora ni se propone conseguir."</div>
+        <div class="quote-author">Madrid (2001, p. 28) — sobre la investigación-acción</div>
+      </div>
+    </div>
+
+    <!-- INVESTIGACIÓN-ACCIÓN Y ESTUDIO DE CASO -->
+    <div class="section" id="s2-accion">
+      <div class="section-label">05 — Investigación-acción</div>
+      <div class="info-box" style="background:rgba(33,122,74,.05);border-left-color:var(--a2)">
+        Se lleva a cabo en el aula para lograr un mejor entendimiento de la realidad educativa y <strong>mejorar la efectividad de la enseñanza</strong>. Va más allá de una propuesta de innovación: incluye <strong>recogida de datos empírica</strong>.
+      </div>
+      <div class="sub-label">Etapas de la investigación-acción</div>
+      <div class="flow" style="--pcol:var(--a2)">
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">A</div><div class="flow-step-lbl">Etapa</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Observación y detección</div><div class="flow-chev">▾</div></div><div class="flow-tagline">Analizar la realidad del aula y detectar problemas</div>
+          <div class="flow-expand"><div class="flow-expand-inner">El profesor analiza la realidad del aula, detecta posibles problemas y se plantea una mejora.</div></div></div>
+        </div>
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">B</div><div class="flow-step-lbl">Etapa</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Elaboración del plan de acción</div><div class="flow-chev">▾</div></div><div class="flow-tagline">Objetivos y procedimiento para solucionar la deficiencia</div>
+          <div class="flow-expand"><div class="flow-expand-inner">El profesor-investigador se plantea unos <strong>objetivos</strong> y especifica el procedimiento para solucionar la deficiencia detectada.</div></div></div>
+        </div>
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">C</div><div class="flow-step-lbl">Etapa</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Actuación</div><div class="flow-chev">▾</div></div><div class="flow-tagline">Implementar el plan de acción elaborado</div>
+          <div class="flow-expand"><div class="flow-expand-inner">El profesor-investigador <strong>implementa el plan de acción</strong> previamente elaborado en el aula real.</div></div></div>
+        </div>
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">D</div><div class="flow-step-lbl">Etapa</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Observación de los resultados</div><div class="flow-chev">▾</div></div><div class="flow-tagline">Analizar la información recabada</div>
+          <div class="flow-expand"><div class="flow-expand-inner">El profesor-investigador <strong>analiza la información recabada</strong> durante y tras la implementación.</div></div></div>
+        </div>
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">E</div><div class="flow-step-lbl">Etapa</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Reflexión</div><div class="flow-chev">▾</div></div><div class="flow-tagline">Implicaciones para la práctica educativa</div>
+          <div class="flow-expand"><div class="flow-expand-inner">Se interpreta la información obtenida y se extraen <strong>posibles implicaciones para la mejora</strong> de la práctica educativa.</div></div></div>
+        </div>
+      </div>
+      <div class="sub-label" style="margin-top:20px">Limitaciones de la investigación-acción</div>
+      <div class="schema-box" style="--col:var(--a2)">
+        <div class="schema-title">Limitaciones principales</div>
+        <ul class="schema-list">
+          <li><b>Falta de fiabilidad:</b> las conclusiones son producto de la reflexión subjetiva y personal de unos participantes concretos.</li>
+          <li><b>Falta de validez externa:</b> la investigación se centra en un ámbito muy concreto; no es posible extrapolar las conclusiones fuera de ese contexto.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ESTUDIO DE CASO -->
+    <div class="section" id="s2-caso">
+      <div class="section-label">06 — Estudio de caso y enfoque mixto</div>
+      <div class="grid" style="--col:var(--a2)">
+        <div class="card" style="--col:var(--a2)">
+          <div class="card-head"><div class="card-icon">🔍</div><div><div class="card-num">Estudio de caso</div><div class="card-title">Un caso aislado, carácter longitudinal</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-caso"><div class="dot" style="background:var(--a2)"></div><div class="item-inner"><span class="lbl" style="color:var(--a2)">¿En qué consiste?</span><span class="val">Estudio exhaustivo de un caso aislado durante un periodo de tiempo</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-caso" style="border-left-color:var(--a2)"><div class="drawer-inner">El estudio de caso se limita a estudiar un <strong>caso aislado</strong>, examinándolo durante un periodo de tiempo considerable (<strong>carácter longitudinal</strong>).<br><br>No está relacionado con el método sino con el <strong>objeto de estudio o la muestra</strong>. Puede ser cuantitativo, cualitativo o mixto. Requieren descripciones muy <strong>detalladas del caso y su contexto</strong>.<br><br><em>Ej: Un investigador estudia cómo su hijo de 2 años comienza a decir sus primeras palabras.</em></div></div>
+          </div>
+        </div>
+        <div class="card" style="--col:var(--a3)">
+          <div class="card-head"><div class="card-icon">🔀</div><div><div class="card-num">Requisitos del estudio cuantitativo</div><div class="card-title">Validez · Fiabilidad · Generabilidad</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-req"><div class="dot" style="background:var(--a3)"></div><div class="item-inner"><span class="lbl" style="color:var(--a3)">3 requisitos esenciales</span><span class="val">Field & Hole (2003)</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-req" style="border-left-color:var(--a3)"><div class="drawer-inner"><strong>Validez:</strong> que realmente mida lo que se pretende medir.<br><br><strong>Fiabilidad:</strong> potencialmente replicable por otros investigadores de manera que permitan confirmar o reproducir un estudio ya realizado.<br><br><strong>Generabilidad:</strong> que la muestra sea lo suficientemente representativa como para afirmar que los resultados son aplicables a otro estudio similar.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ U2 -->
+    <div class="section" id="s2-quiz">
+      <div class="section-label">07 — Test de autoevaluación</div>
+      <div class="quiz-wrap">
+        <div class="quiz-head" style="border-left:3px solid var(--a2)">
+          <div class="quiz-head-icon">✏️</div>
+          <div><div class="q-num" style="color:var(--a2)">Test · Unidad 2</div><div class="q-title">Investigación en el aula — 10 preguntas</div></div>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-pbar"><div class="quiz-pfill" id="q2-fill" style="background:var(--a2);width:0%"></div></div>
+          <div class="quiz-ptxt" id="q2-prog">Pregunta 1 de 10</div>
+          <div class="quiz-q-txt" id="q2-q"></div>
+          <div class="quiz-opts" id="q2-opts"></div>
+          <div class="quiz-fb" id="q2-fb" style="border-left-color:var(--a2)"></div>
+          <button class="quiz-btn" id="q2-next" style="border-color:var(--a2);color:var(--a2)" onclick="nextQ('q2')" disabled>Siguiente →</button>
+          <div class="quiz-result" id="q2-result">
+            <div class="quiz-score" id="q2-score" style="color:var(--a2)"></div>
+            <div class="quiz-score-lbl">Puntuación final</div>
+            <div class="quiz-score-msg" id="q2-msg"></div>
+            <button class="quiz-restart" style="border-color:var(--a2);color:var(--a2)" onclick="restartQ('q2')">↺ Repetir test</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     UNIDAD 3 — Técnicas cualitativas
+════════════════════════════════════════════ -->
+<div class="tema-panel" id="panel-t3" style="--col:var(--a3)">
+  <nav class="sec-nav" id="nav-t3">
+    <div class="nav-inner">
+      <button class="nav-btn active" style="--col:var(--a3)" onclick="scrollSec('s3-entrev',this,'nav-t3')">Entrevista</button>
+      <button class="nav-btn" style="--col:var(--a3)" onclick="scrollSec('s3-observ',this,'nav-t3')">Observación</button>
+      <button class="nav-btn" style="--col:var(--a3)" onclick="scrollSec('s3-intros',this,'nav-t3')">Introspección</button>
+      <button class="nav-btn" style="--col:var(--a3)" onclick="scrollSec('s3-delphi',this,'nav-t3')">Delphi</button>
+      <button class="nav-btn" style="--col:var(--a3)" onclick="scrollSec('s3-focal',this,'nav-t3')">Grupos focales</button>
+      <button class="nav-btn" style="--col:var(--a3)" onclick="scrollSec('s3-quiz',this,'nav-t3')">Test U3</button>
+    </div>
+  </nav>
+  <div class="page">
+    <header>
+      <div class="header-tag" style="color:var(--a3);border-color:var(--a3)">Unidad 3</div>
+      <h1>Técnicas <em style="color:var(--a3)">cualitativas</em><br>en el aula de idiomas</h1>
+      <p class="subtitle">Entrevista · Observación · Introspección · Delphi · Grupos focales</p>
+      <p class="hint">Haz clic en cualquier elemento para expandirlo</p>
+    </header>
+
+    <!-- ENTREVISTA -->
+    <div class="section" id="s3-entrev">
+      <div class="section-label">01 — La entrevista</div>
+      <div class="info-box" style="background:rgba(181,107,16,.05);border-left-color:var(--a3)">
+        La entrevista cualitativa es una <strong>conversación o diálogo</strong> que pretende obtener una descripción profunda y detallada de la realidad investigada: normalmente opiniones y experiencias del entrevistado. <strong>Proporciona información indirecta</strong> (a diferencia de la observación, que proporciona información directa).
+      </div>
+      <div class="sub-label">Tipos de entrevista</div>
+      <div class="toggle-grid">
+        <div class="tc" style="--tcol:var(--a1)" onclick="toggleTC(this)">
+          <div class="tc-top"><div class="tc-dot"></div><div class="tc-name">Estructurada</div></div>
+          <div class="tc-sub">Guion fijo · Sin variación</div>
+          <div class="tc-short">Parte de un guion elaborado que el investigador sigue estrictamente. Útil cuando no es viable un cuestionario.</div>
+          <div class="tc-expand"><strong>Ventaja:</strong> cubre un tema bien definido y permite <strong>comparar las respuestas</strong> de los distintos entrevistados.<br><br><strong>Desventaja:</strong> no deja lugar para la variación, flexibilidad o espontaneidad.</div>
+        </div>
+        <div class="tc" style="--tcol:var(--a2)" onclick="toggleTC(this)">
+          <div class="tc-top"><div class="tc-dot"></div><div class="tc-name">Semi-estructurada</div></div>
+          <div class="tc-sub">Guion base · Flexibilidad para añadir preguntas</div>
+          <div class="tc-short">El entrevistador puede introducir nuevas preguntas según las respuestas del entrevistado.</div>
+          <div class="tc-expand">Parte de un guion preestablecido, pero el entrevistador tiene <strong>libertad de introducir nuevas preguntas</strong> para concretar conceptos o recopilar más información.<br><br>Realiza las mismas preguntas a todos, aunque no necesariamente en el mismo orden. <strong>Mayor flexibilidad</strong> que la estructurada.</div>
+        </div>
+        <div class="tc" style="--tcol:var(--a3)" onclick="toggleTC(this)">
+          <div class="tc-top"><div class="tc-dot"></div><div class="tc-name">No estructurada / Abierta</div></div>
+          <div class="tc-sub">Guía general · Máxima libertad</div>
+          <div class="tc-short">Parte de una guía general con total flexibilidad. El entrevistado puede dirigir la entrevista.</div>
+          <div class="tc-expand">El entrevistador adopta un papel más <strong>pasivo, de escucha</strong>. Favorece un <strong>ambiente distendido</strong>.<br><br>Apropiada cuando el estudio pretende centrarse en el <strong>significado profundo</strong> de un fenómeno concreto.</div>
+        </div>
+      </div>
+      <div class="sub-label" style="margin-top:20px">Tipos de preguntas en la entrevista (Dörnyei, 2007)</div>
+      <div class="grid" style="--col:var(--a3)">
+        <div class="card" style="--col:var(--a3)">
+          <div class="card-head"><div class="card-icon">💬</div><div><div class="card-num">3 tipos de preguntas</div><div class="card-title">Introductorias · Contenido · Cierre</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-p-intro"><div class="dot" style="background:var(--a3)"></div><div class="item-inner"><span class="lbl" style="color:var(--a3)">Preguntas introductorias</span><span class="val">Marcan la atmósfera y relajan al entrevistado</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-p-intro" style="border-left-color:var(--a3)"><div class="drawer-inner">Marcan la atmósfera de la entrevista. Ayudan al entrevistado a <strong>relajarse</strong> y favorecen una entrevista más fiable.<br><em>Ej: preguntas sobre trabajo, lugar de residencia, familia, etc.</em></div></div>
+            <div class="item" data-drawer="d-p-cont"><div class="dot" style="background:var(--a3)"></div><div class="item-inner"><span class="lbl" style="color:var(--a3)">Preguntas de contenido</span><span class="val">Profundizan en el tema: experiencias, opiniones, sentimientos…</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-p-cont" style="border-left-color:var(--a3)"><div class="drawer-inner">Se utilizan para <strong>profundizar</strong> en el tema. Se centran en: experiencias y comportamientos, opiniones y valores, sentimientos, conocimiento, información sensorial, e información demográfica.<br><br><em>Ej: "¿Qué piensa usted de enseñar vocabulario a través de imágenes?"</em><br><em>"¿Ha estado alguna vez en un país de habla inglesa?"</em></div></div>
+            <div class="item" data-drawer="d-p-cierr"><div class="dot" style="background:var(--a3)"></div><div class="item-inner"><span class="lbl" style="color:var(--a3)">Preguntas de cierre</span><span class="val">Al finalizar · Permiten obtener información no contemplada</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-p-cierr" style="border-left-color:var(--a3)"><div class="drawer-inner">Se realizan al <strong>finalizar la entrevista</strong>. Permiten obtener información muy valiosa no contemplada en el guion.<br><em>Ej: "¿Hay algo que quiera añadir? ¿Hay algo a lo que le gustaría responder que no le haya preguntado?"</em></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OBSERVACIÓN -->
+    <div class="section" id="s3-observ">
+      <div class="section-label">02 — La observación</div>
+      <div class="info-box" style="background:rgba(181,107,16,.05);border-left-color:var(--a3)">
+        La observación ofrece <strong>información directa</strong> del objeto de estudio (a diferencia de entrevistas o cuestionarios, que ofrecen información indirecta). Permite explorar ambientes, describir contextos, comprender procesos e identificar problemas.
+      </div>
+      <div class="func-grid">
+        <div class="func-col" style="--fcol:var(--a3)">
+          <div class="func-col-head"><div class="func-col-lbl">Según la interacción</div><div class="func-col-title">Participante vs. Externo</div></div>
+          <div class="func-col-body">
+            <div class="func-item"><span class="func-dot" style="color:var(--a3)">→</span><div><b>Observador participante:</b> el investigador está activamente involucrado en todas las actividades y pasa a ser parte del grupo observado.</div></div>
+            <div class="func-item"><span class="func-dot" style="color:var(--a3)">→</span><div><b>Observador externo:</b> el investigador no se involucra en las actividades del aula; actúa como agente externo.</div></div>
+          </div>
+        </div>
+        <div class="func-col" style="--fcol:var(--a1)">
+          <div class="func-col-head"><div class="func-col-lbl">Según la estructura</div><div class="func-col-title">Estructurada vs. Libre</div></div>
+          <div class="func-col-body">
+            <div class="func-item"><span class="func-dot" style="color:var(--a1)">→</span><div><b>Observación estructurada:</b> tiene un objetivo claro y categorías delimitadas. <em>Ej: plantilla COLT de Spada y Fröhlich (1995).</em></div></div>
+            <div class="func-item"><span class="func-dot" style="color:var(--a1)">→</span><div><b>Observación libre:</b> no tiene ítems delimitados. El investigador primero observa y posteriormente decide la relevancia de lo observado.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTROSPECCIÓN -->
+    <div class="section" id="s3-intros">
+      <div class="section-label">03 — Introspección y retrospección</div>
+      <div class="grid" style="--col:var(--a3)">
+        <div class="card" style="--col:var(--a3)">
+          <div class="card-head"><div class="card-icon">🧠</div><div><div class="card-num">Introspección</div><div class="card-title">Think-aloud protocols (TAP)</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-tap"><div class="dot" style="background:var(--a3)"></div><div class="item-inner"><span class="lbl" style="color:var(--a3)">¿En qué consiste?</span><span class="val">El sujeto verbaliza sus pensamientos MIENTRAS realiza la tarea</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-tap" style="border-left-color:var(--a3)"><div class="drawer-inner">El sujeto <strong>verbaliza sus pensamientos</strong> a la vez que desarrolla una determinada tarea. Permite al investigador obtener información sobre los <strong>procesos mentales</strong> de los informantes.<br><br>No es algo natural: los informantes necesitan <strong>instrucciones muy concretas y entrenamiento previo</strong>.<br><br><em>Ej: Un alumno de inglés verbaliza todo lo que pasa por su mente mientras busca la acepción correcta de un vocablo en un diccionario online.</em></div></div>
+          </div>
+        </div>
+        <div class="card" style="--col:var(--a1)">
+          <div class="card-head"><div class="card-icon">⏳</div><div><div class="card-num">Retrospección</div><div class="card-title">Retrospective interview</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-retro"><div class="dot" style="background:var(--a1)"></div><div class="item-inner"><span class="lbl" style="color:var(--a1)">¿En qué consiste?</span><span class="val">El sujeto verbaliza sus pensamientos DESPUÉS de completar la tarea</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-retro" style="border-left-color:var(--a1)"><div class="drawer-inner">Los individuos verbalizan sus pensamientos <strong>después de haber completado una tarea</strong>. La validez de esta técnica depende del <strong>intervalo de tiempo</strong> entre la tarea y la retrospección (Dörnyei, 2007).<br><br><strong>Limitación clave:</strong> solo permite analizar los procesos mentales de los que los sujetos son <strong>conscientes</strong>. Los datos obtenidos son con frecuencia imprecisos y poco consistentes.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DELPHI -->
+    <div class="section" id="s3-delphi">
+      <div class="section-label">04 — Análisis Delphi</div>
+      <div class="info-box" style="background:rgba(181,107,16,.05);border-left-color:var(--a3)">
+        Técnica de recogida de datos para poner de acuerdo a un grupo de <strong>expertos geográficamente dispersos</strong> sobre un tema. Consiste en aplicar un cuestionario repetidamente, dando a conocer a todos las respuestas de los demás e invitándoles a buscar el <strong>máximo consenso</strong>.
+      </div>
+      <div class="func-grid">
+        <div class="func-col" style="--fcol:var(--a2)">
+          <div class="func-col-head"><div class="func-col-lbl">Ventajas</div><div class="func-col-title">Por qué usar el método Delphi</div></div>
+          <div class="func-col-body">
+            <div class="func-item"><span class="func-dot" style="color:var(--a2)">→</span><div>Los participantes <b>no comparten espacio físico</b> con el investigador</div></div>
+            <div class="func-item"><span class="func-dot" style="color:var(--a2)">→</span><div>Permite el <b>anonimato</b> de los expertos: nadie sabe quiénes son los otros encuestados</div></div>
+            <div class="func-item"><span class="func-dot" style="color:var(--a2)">→</span><div>Las varias rondas permiten a los participantes <b>modificar su opinión</b> ante nuevos puntos de vista</div></div>
+          </div>
+        </div>
+        <div class="func-col" style="--fcol:var(--a3)">
+          <div class="func-col-head"><div class="func-col-lbl">Limitaciones</div><div class="func-col-title">Inconvenientes del método Delphi</div></div>
+          <div class="func-col-body">
+            <div class="func-item"><span class="func-dot" style="color:var(--a3)">→</span><div>Las sucesivas rondas pueden <b>reducir la motivación</b> de los expertos y provocar abandonos</div></div>
+            <div class="func-item"><span class="func-dot" style="color:var(--a3)">→</span><div>Requiere una <b>inversión de tiempo</b> considerable por parte del investigador</div></div>
+            <div class="func-item"><span class="func-dot" style="color:var(--a3)">→</span><div>El <b>proceso de selección de los expertos</b> puede constituir un reto para el investigador</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRUPOS FOCALES -->
+    <div class="section" id="s3-focal">
+      <div class="section-label">05 — Técnica de grupos focales</div>
+      <div class="info-box" style="background:rgba(181,107,16,.05);border-left-color:var(--a3)">
+        Entrevista en formato de grupo (habitualmente <strong>6–12 personas</strong>) en la que el investigador graba las interacciones. La esencia radica en la <strong>experiencia colectiva</strong> de los miembros del grupo. El formato es similar a un debate.
+      </div>
+      <div class="schema-box" style="--col:var(--a3)">
+        <div class="schema-title">Principios para llevarla a cabo</div>
+        <ul class="schema-list">
+          <li><b>Número de grupos:</b> se recomienda al menos 4 o 5 grupos paralelos para evitar la influencia de factores inesperados.</li>
+          <li><b>Composición:</b> homogeneidad <em>intra-grupal</em> (los miembros de cada grupo son similares entre sí) y heterogeneidad <em>inter-grupal</em> (los grupos son distintos entre sí).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- QUIZ U3 -->
+    <div class="section" id="s3-quiz">
+      <div class="section-label">06 — Test de autoevaluación</div>
+      <div class="quiz-wrap">
+        <div class="quiz-head" style="border-left:3px solid var(--a3)">
+          <div class="quiz-head-icon">✏️</div>
+          <div><div class="q-num" style="color:var(--a3)">Test · Unidad 3</div><div class="q-title">Técnicas cualitativas — 10 preguntas</div></div>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-pbar"><div class="quiz-pfill" id="q3-fill" style="background:var(--a3);width:0%"></div></div>
+          <div class="quiz-ptxt" id="q3-prog">Pregunta 1 de 10</div>
+          <div class="quiz-q-txt" id="q3-q"></div>
+          <div class="quiz-opts" id="q3-opts"></div>
+          <div class="quiz-fb" id="q3-fb" style="border-left-color:var(--a3)"></div>
+          <button class="quiz-btn" id="q3-next" style="border-color:var(--a3);color:var(--a3)" onclick="nextQ('q3')" disabled>Siguiente →</button>
+          <div class="quiz-result" id="q3-result">
+            <div class="quiz-score" id="q3-score" style="color:var(--a3)"></div>
+            <div class="quiz-score-lbl">Puntuación final</div>
+            <div class="quiz-score-msg" id="q3-msg"></div>
+            <button class="quiz-restart" style="border-color:var(--a3);color:var(--a3)" onclick="restartQ('q3')">↺ Repetir test</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     UNIDAD 4 — Técnicas cuantitativas
+════════════════════════════════════════════ -->
+<div class="tema-panel" id="panel-t4" style="--col:var(--a4)">
+  <nav class="sec-nav" id="nav-t4">
+    <div class="nav-inner">
+      <button class="nav-btn active" style="--col:var(--a4)" onclick="scrollSec('s4-intro',this,'nav-t4')">Introducción</button>
+      <button class="nav-btn" style="--col:var(--a4)" onclick="scrollSec('s4-cuestionario',this,'nav-t4')">Cuestionario</button>
+      <button class="nav-btn" style="--col:var(--a4)" onclick="scrollSec('s4-prepost',this,'nav-t4')">Pre-test/Post-test</button>
+      <button class="nav-btn" style="--col:var(--a4)" onclick="scrollSec('s4-muestra',this,'nav-t4')">Muestra</button>
+      <button class="nav-btn" style="--col:var(--a4)" onclick="scrollSec('s4-quiz',this,'nav-t4')">Test U4</button>
+    </div>
+  </nav>
+  <div class="page">
+    <header>
+      <div class="header-tag" style="color:var(--a4);border-color:var(--a4)">Unidad 4</div>
+      <h1>Técnicas <em style="color:var(--a4)">cuantitativas</em><br>en el aula de idiomas</h1>
+      <p class="subtitle">Cuestionario · Pre-test/Post-test · Muestra</p>
+      <p class="hint">Haz clic en cualquier elemento para expandirlo</p>
+    </header>
+
+    <!-- INTRO -->
+    <div class="section" id="s4-intro">
+      <div class="section-label">01 — Introducción</div>
+      <div class="info-box" style="background:rgba(122,41,128,.05);border-left-color:var(--a4)">
+        A diferencia de las técnicas cualitativas, el enfoque cuantitativo permite al investigador <strong>asignar un valor numérico</strong> a los datos y cuantificarlos. El análisis implica la <strong>codificación de datos y análisis estadístico</strong>. Instrumentos más comunes: tests, mediciones objetivas y encuestas con escalas tipo Likert.
+      </div>
+      <div class="schema-box" style="--col:var(--a4)">
+        <div class="schema-title">Requisitos de un estudio cuantitativo de calidad (Field & Hole, 2003)</div>
+        <ul class="schema-list">
+          <li><b>Validez:</b> que realmente mida lo que se pretende medir.</li>
+          <li><b>Fiabilidad:</b> potencialmente replicable por otros investigadores para confirmar o reproducir el estudio.</li>
+          <li><b>Generabilidad:</b> que la muestra sea representativa para afirmar que los resultados son aplicables a otros estudios similares.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CUESTIONARIO -->
+    <div class="section" id="s4-cuestionario">
+      <div class="section-label">02 — El cuestionario</div>
+      <div class="info-box" style="background:rgba(122,41,128,.05);border-left-color:var(--a4)">
+        Instrumentos escritos (impresos o electrónicos) que, a través de preguntas o afirmaciones, pretenden <strong>recabar información</strong> de un grupo determinado de personas.
+      </div>
+      <div class="grid" style="--col:var(--a4)">
+        <div class="card" style="--col:var(--a4)">
+          <div class="card-head"><div class="card-icon">📋</div><div><div class="card-num">Tipos de datos (Dörnyei, 2003)</div><div class="card-title">¿Qué miden los cuestionarios?</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-fact"><div class="dot" style="background:var(--a4)"></div><div class="item-inner"><span class="lbl" style="color:var(--a4)">Datos factuales</span><span class="val">Características sociodemográficas del informante</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-fact" style="border-left-color:var(--a4)"><div class="drawer-inner">Se refieren a las <strong>características sociodemográficas</strong>: edad, sexo, profesión, nivel educacional, estado civil, etc. En enseñanza de idiomas también incluyen antecedentes lingüísticos del encuestado.<br><br><em>Ej: "¿Cuál es la lengua materna de sus progenitores?"</em></div></div>
+            <div class="item" data-drawer="d-comport"><div class="dot" style="background:var(--a4)"></div><div class="item-inner"><span class="lbl" style="color:var(--a4)">Datos comportamentales</span><span class="val">Acciones, estilo de vida o hábitos del informante</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-comport" style="border-left-color:var(--a4)"><div class="drawer-inner">Proporcionan información sobre las <strong>acciones, hábitos o comportamientos</strong> del informante.<br><br><em>Ej: "¿Cuántas horas ha estado expuesto a la aplicación?" · "¿Con qué frecuencia está expuesto a la L2?"</em></div></div>
+            <div class="item" data-drawer="d-actit"><div class="dot" style="background:var(--a4)"></div><div class="item-inner"><span class="lbl" style="color:var(--a4)">Datos actitudinales</span><span class="val">Actitudes, opiniones, creencias, intereses y valores</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-actit" style="border-left-color:var(--a4)"><div class="drawer-inner">Los datos más <strong>subjetivos</strong> del cuestionario. Se refieren a las actitudes, opiniones, creencias, intereses y valores de los encuestados.<br><br><em>Ej: escala de satisfacción "nada satisfecho / poco satisfecho / satisfecho / muy satisfecho" (tipo Likert).</em></div></div>
+          </div>
+        </div>
+        <div class="card" style="--col:var(--a4)">
+          <div class="card-head"><div class="card-icon">⚖️</div><div><div class="card-num">Ventajas y limitaciones</div><div class="card-title">El cuestionario como instrumento</div></div></div>
+          <div class="card-body">
+            <div class="item" data-drawer="d-vent-cues"><div class="dot" style="background:var(--a4)"></div><div class="item-inner"><span class="lbl" style="color:var(--a4)">Ventajas</span><span class="val">Tiempo · Esfuerzo · Dinero (Dörnyei, 2003)</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-vent-cues" style="border-left-color:var(--a4)"><div class="drawer-inner"><strong>Tiempo y esfuerzo:</strong> aunque requiere gran esfuerzo inicial, permite obtener gran cantidad de datos en un periodo reducido (ej. 50 personas en 20 minutos).<br><br><strong>Dinero:</strong> implica menor inversión económica que otros instrumentos como un laboratorio de idiomas.</div></div>
+            <div class="item" data-drawer="d-lim-cues"><div class="dot" style="background:var(--a4)"></div><div class="item-inner"><span class="lbl" style="color:var(--a4)">Limitaciones</span><span class="val">Superficialidad · Informantes poco fiables · Alfabetización</span></div><div class="chev">▾</div></div>
+            <div class="drawer" id="d-lim-cues" style="border-left-color:var(--a4)"><div class="drawer-inner"><strong>Simplicidad:</strong> las preguntas deben ser simples, lo que limita la profundidad.<br><strong>Informantes:</strong> pueden dejar preguntas en blanco o malinterpretarlas.<br><strong>Alfabetización:</strong> requiere nivel básico de lectoescritura.<br><strong>Sin corrección inmediata:</strong> si hay malinterpretación, el investigador no puede detectarla en el momento.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRE-TEST / POST-TEST -->
+    <div class="section" id="s4-prepost">
+      <div class="section-label">03 — Diseño pre-test / post-test</div>
+      <div class="info-box" style="background:rgba(122,41,128,.05);border-left-color:var(--a4)">
+        El diseño más utilizado para medir posibles mejoras de una intervención educativa de manera empírica. Los participantes reciben un test <strong>antes</strong> (pre-test) y <strong>después</strong> (post-test) de la intervención.
+      </div>
+      <div class="sub-label">Estructura del diseño</div>
+      <table class="ctable">
+        <thead><tr><th>Grupo</th><th style="color:var(--a2)">Pre-test</th><th style="color:var(--a4)">Post-test</th></tr></thead>
+        <tbody>
+          <tr><td>Experimental</td><td>Medición inicial del nivel</td><td>Medición tras recibir la intervención (tratamiento)</td></tr>
+          <tr><td>Control</td><td>Medición inicial del nivel</td><td>Medición final (sin haber recibido intervención)</td></tr>
+        </tbody>
+      </table>
+      <div class="sub-label" style="margin-top:20px">Componentes necesarios</div>
+      <div class="flow" style="--pcol:var(--a4)">
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">1</div><div class="flow-step-lbl">Comp.</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Grupo experimental</div><div class="flow-chev">▾</div></div><div class="flow-tagline">Al que se aplica el tratamiento</div>
+          <div class="flow-expand"><div class="flow-expand-inner">El grupo que recibe la intervención o tratamiento. Si la instrucción ha tenido efecto positivo, mostrará una <strong>mejora significativamente superior</strong> a la del grupo control.</div></div></div>
+        </div>
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">2</div><div class="flow-step-lbl">Comp.</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Grupo control</div><div class="flow-chev">▾</div></div><div class="flow-tagline">No recibe instrucción · Sirve de referencia</div>
+          <div class="flow-expand"><div class="flow-expand-inner">No debería mostrar cambios en el post-test, ya que no ha recibido instrucción. Permite comprobar que las mejoras se deben al tratamiento y no a factores externos.</div></div></div>
+        </div>
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">3</div><div class="flow-step-lbl">Comp.</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Pre-test y post-test</div><div class="flow-chev">▾</div></div><div class="flow-tagline">Medir antes y después de la intervención</div>
+          <div class="flow-expand"><div class="flow-expand-inner">Ambos tests deben ser <strong>iguales</strong> y medir el mismo aspecto. Permiten calcular la mejora del participante de un momento a otro.</div></div></div>
+        </div>
+        <div class="flow-row" onclick="toggleFlow(this)">
+          <div class="flow-num-col"><div class="flow-num">4</div><div class="flow-step-lbl">Comp.</div></div>
+          <div class="flow-main"><div class="flow-head"><div class="flow-title">Análisis estadístico</div><div class="flow-chev">▾</div></div><div class="flow-tagline">Indispensable para confirmar la significatividad</div>
+          <div class="flow-expand"><div class="flow-expand-inner">Las pruebas estadísticas son <strong>imprescindibles</strong>: aunque a simple vista parezca una mejora significativa, no se puede afirmar que lo sea sin los test estadísticos pertinentes. No es lo mismo una mejora del 5% que del 80%.</div></div></div>
+        </div>
+      </div>
+      <div class="sub-label" style="margin-top:20px">Ventajas y desventajas</div>
+      <div class="func-grid">
+        <div class="func-col" style="--fcol:var(--a2)">
+          <div class="func-col-head"><div class="func-col-lbl">Ventaja principal</div><div class="func-col-title">Alta fiabilidad</div></div>
+          <div class="func-col-body">
+            <div class="func-item"><span class="func-dot" style="color:var(--a2)">→</span><div>El investigador puede <b>controlar todas las variables extrañas</b> y crear condiciones experimentales ideales.</div></div>
+            <div class="func-item"><span class="func-dot" style="color:var(--a2)">→</span><div>Permite manipular y medir de manera <b>exacta</b> las variables necesarias (Soto-Almela, 2015).</div></div>
+          </div>
+        </div>
+        <div class="func-col" style="--fcol:var(--a3)">
+          <div class="func-col-head"><div class="func-col-lbl">Desventaja principal</div><div class="func-col-title">Baja validez situacional</div></div>
+          <div class="func-col-body">
+            <div class="func-item"><span class="func-dot" style="color:var(--a3)">→</span><div>Cuando los alumnos son conscientes de que están siendo grabados o evaluados, se crean condiciones <b>artificiales</b> "de laboratorio".</div></div>
+            <div class="func-item"><span class="func-dot" style="color:var(--a3)">→</span><div>Se favorece la <b>fiabilidad en detrimento de la validez situacional</b>.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MUESTRA -->
+    <div class="section" id="s4-muestra">
+      <div class="section-label">04 — Tipos de muestra</div>
+      <div class="toggle-grid">
+        <div class="tc" style="--tcol:var(--a4)" onclick="toggleTC(this)">
+          <div class="tc-top"><div class="tc-dot"></div><div class="tc-name">Muestra no probabilística</div></div>
+          <div class="tc-sub">Intencionada · La más habitual en LE</div>
+          <div class="tc-short">El investigador selecciona participantes que se adecúen a los objetivos de su investigación.</div>
+          <div class="tc-expand">El investigador selecciona deliberadamente una muestra que cumpla una serie de requisitos concretos. Es la que normalmente se utiliza en los estudios de <strong>enseñanza-aprendizaje de lenguas extranjeras</strong>.<br><br><em>Ej: un grupo de alumnos de secundaria que ya haya aprendido a utilizar el presente perfecto.</em></div>
+        </div>
+        <div class="tc" style="--tcol:var(--a2)" onclick="toggleTC(this)">
+          <div class="tc-top"><div class="tc-dot"></div><div class="tc-name">Muestra probabilística</div></div>
+          <div class="tc-sub">Aleatoria · Cualquier individuo puede ser elegido</div>
+          <div class="tc-short">Selección aleatoria o mecánica de los participantes. Cualquier individuo puede ser elegido.</div>
+          <div class="tc-expand">Se realiza una selección <strong>aleatoria o mecánica</strong> de los participantes. Cualquier individuo puede ser elegido, lo que permite una mayor generalización de los resultados.<br><br><em>Ej: un sondeo a nivel nacional para conocer la opinión pública con respecto a la ley educativa actual.</em></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ U4 -->
+    <div class="section" id="s4-quiz">
+      <div class="section-label">05 — Test de autoevaluación</div>
+      <div class="quiz-wrap">
+        <div class="quiz-head" style="border-left:3px solid var(--a4)">
+          <div class="quiz-head-icon">✏️</div>
+          <div><div class="q-num" style="color:var(--a4)">Test · Unidad 4</div><div class="q-title">Técnicas cuantitativas — 10 preguntas</div></div>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-pbar"><div class="quiz-pfill" id="q4-fill" style="background:var(--a4);width:0%"></div></div>
+          <div class="quiz-ptxt" id="q4-prog">Pregunta 1 de 10</div>
+          <div class="quiz-q-txt" id="q4-q"></div>
+          <div class="quiz-opts" id="q4-opts"></div>
+          <div class="quiz-fb" id="q4-fb" style="border-left-color:var(--a4)"></div>
+          <button class="quiz-btn" id="q4-next" style="border-color:var(--a4);color:var(--a4)" onclick="nextQ('q4')" disabled>Siguiente →</button>
+          <div class="quiz-result" id="q4-result">
+            <div class="quiz-score" id="q4-score" style="color:var(--a4)"></div>
+            <div class="quiz-score-lbl">Puntuación final</div>
+            <div class="quiz-score-msg" id="q4-msg"></div>
+            <button class="quiz-restart" style="border-color:var(--a4);color:var(--a4)" onclick="restartQ('q4')">↺ Repetir test</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     TEST FINAL
+════════════════════════════════════════════ -->
+<div class="tema-panel" id="panel-tf">
+  <div class="page">
+    <div class="tf-hero">
+      <div class="tf-tag">Test Final</div>
+      <h1 class="tf-h1">Iniciación a la <em>Investigación</em><br>en Enseñanza de Idiomas</h1>
+      <p class="tf-sub">UCAM · MFP · Banco completo de preguntas</p>
+    </div>
+
+    <div class="tf-selector-wrap" id="tf-selector-wrap">
+      <div class="tf-selector">
+        <div class="tf-sel-title">Selecciona el modo de test</div>
+        <div class="tf-sel-sub">Todas las preguntas se presentan en orden aleatorio. Elige cuántas quieres responder.</div>
+        <div class="tf-mode-grid">
+          <div class="tf-mode-opt" id="tfopt-20" onclick="selectTFMode(20)">
+            <div class="tf-mode-num">20</div>
+            <div class="tf-mode-lbl">preguntas</div>
+            <div class="tf-mode-desc">Repaso rápido</div>
+          </div>
+          <div class="tf-mode-opt sel" id="tfopt-30" onclick="selectTFMode(30)">
+            <div class="tf-mode-num">30</div>
+            <div class="tf-mode-lbl">preguntas</div>
+            <div class="tf-mode-desc">Test estándar</div>
+          </div>
+          <div class="tf-mode-opt" id="tfopt-999" onclick="selectTFMode(999)">
+            <div class="tf-mode-num">All</div>
+            <div class="tf-mode-lbl">preguntas</div>
+            <div class="tf-mode-desc">Banco completo</div>
+          </div>
+        </div>
+        <button class="tf-start-btn" onclick="startTF()">▶ Comenzar test final</button>
+      </div>
+
+      <div class="tf-review-box">
+        <div class="tf-review-title">Modo repaso de fallos</div>
+        <div class="tf-review-info" id="tf-review-info">Haz primero un test completo para ver aquí las preguntas que fallaste.</div>
+        <button class="tf-review-btn" id="tf-review-btn" onclick="startTFReview()" disabled>📖 Repasar mis fallos</button>
+      </div>
+    </div>
+
+    <div class="tf-quiz-wrap" id="tf-quiz-wrap">
+      <div class="quiz-wrap">
+        <div class="quiz-head" style="border-left:3px solid #c0392b">
+          <div class="quiz-head-icon">🎯</div>
+          <div><div class="q-num" id="tf-quiz-title" style="color:#c0392b">Test Final</div><div class="q-title">Iniciación a la Investigación en Enseñanza de Idiomas</div></div>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-pbar"><div class="quiz-pfill" id="tf-fill" style="background:#c0392b;width:0%"></div></div>
+          <div class="quiz-ptxt" id="tf-prog">Pregunta 1 de 30</div>
+          <div class="quiz-q-txt" id="tf-q"></div>
+          <div class="quiz-opts" id="tf-opts"></div>
+          <div class="quiz-fb" id="tf-fb" style="border-left-color:#c0392b"></div>
+          <button class="quiz-btn" id="tf-next" style="border-color:#c0392b;color:#c0392b" onclick="nextTF()" disabled>Siguiente →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tf-quiz-wrap" id="tf-result-wrap">
+      <div class="quiz-wrap" style="padding:28px 26px 32px;">
+        <div style="text-align:center;margin-bottom:24px;">
+          <div id="tf-result-emoji" style="font-size:52px;margin-bottom:12px;"></div>
+          <div class="quiz-score" id="tf-score" style="color:#c0392b"></div>
+          <div class="quiz-score-lbl">Puntuación final</div>
+          <div class="quiz-score-msg" id="tf-msg"></div>
+        </div>
+        <div class="tf-results-grid">
+          <div class="tf-rstat green"><div class="tf-rstat-num" id="tf-r-ok"></div><div class="tf-rstat-lbl">Correctas</div></div>
+          <div class="tf-rstat red"><div class="tf-rstat-num" id="tf-r-fail"></div><div class="tf-rstat-lbl">Falladas</div></div>
+          <div class="tf-rstat blue"><div class="tf-rstat-num" id="tf-r-total"></div><div class="tf-rstat-lbl">Total</div></div>
+        </div>
+        <div class="tf-act-row">
+          <button class="tf-act-btn tf-act-retry" onclick="retryTF()">🔄 Repetir test</button>
+          <button class="tf-act-btn tf-act-review" id="tf-btn-review" onclick="startTFReview()">📖 Repasar fallos</button>
+        </div>
+        <button class="tf-act-btn tf-act-home" style="width:100%;margin-bottom:24px;" onclick="backToTFSelector()">← Volver al selector</button>
+        <div id="tf-failed-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   UTILS
+══════════════════════════════════════════ */
+function shuffle(a){return a.slice().sort(()=>Math.random()-.5);}
+
+/* ══════════════════════════════════════════
+   QUIZ DATA — 10 preguntas por unidad
+══════════════════════════════════════════ */
+const QUIZZES={
+  q1:{qs:[
+    {q:'¿Cuál es la secuencia correcta de las fases iniciales de una investigación?',opts:['Idea → Diseño → Revisión bibliográfica','Revisión bibliográfica → Objetivos → Diseño de la investigación','Objetivos → Revisión bibliográfica → Recogida de datos'],ans:1,exp:'La secuencia correcta es: revisión bibliográfica → definición de objetivos/hipótesis → diseño de la investigación.'},
+    {q:'¿Qué sección de un trabajo de investigación describe la muestra de participantes?',opts:['La introducción','El marco teórico','La metodología'],ans:2,exp:'La metodología describe con detalle la muestra (participantes), el diseño, los instrumentos y el procedimiento.'},
+    {q:'¿Cuál es la diferencia entre la lista de referencias y la bibliografía?',opts:['Son lo mismo','La lista de referencias incluye solo los trabajos citados; la bibliografía incluye todos los consultados','La bibliografía incluye solo los trabajos citados; la lista de referencias, todos los consultados'],ans:1,exp:'La lista de referencias incluye ÚNICAMENTE los trabajos citados. La bibliografía incluye todos los documentos consultados. En el TFM solo se incluye la lista de referencias.'},
+    {q:'Si cojo una idea de un artículo de García (2020) y la escribo con mis palabras, ¿cómo la cito en APA?',opts:['(García, J., 2020)','(García, 2020)','No hay que citarla si está con mis palabras'],ans:1,exp:'Aunque se parafrasee, siempre hay que citar la fuente. En APA la cita en texto incluye solo el apellido y el año, sin inicial del nombre.'},
+    {q:'¿Qué debe contener una buena introducción?',opts:['Solo la hipótesis y los objetivos','La relevancia del tema, el problema, el objetivo general y la contribución del estudio','Solo un resumen de los resultados'],ans:1,exp:'La introducción debe incluir: relevancia del tema, el problema de investigación, el objetivo general y la contribución a la literatura existente.'},
+    {q:'En un artículo, ¿en qué sección se conectan los datos obtenidos con teorías y estudios previos?',opts:['Resultados','Conclusiones','Discusión'],ans:2,exp:'La Discusión es donde el investigador conecta los datos obtenidos con teorías del marco teórico y resultados de otros investigadores.'},
+    {q:'¿Qué caracteriza a una hipótesis nula?',opts:['Afirma una relación positiva entre variables','Niega o refuta la relación entre variables','Es lo mismo que un objetivo'],ans:1,exp:'La hipótesis nula niega o refuta la relación entre variables. Si se obtiene evidencia en contra, se rechaza y se acepta la hipótesis alternativa.'},
+    {q:'¿Cuál de las siguientes es una hipótesis alternativa?',opts:['"El uso de canciones NO tendrá ningún efecto en la pronunciación"','"El uso de canciones mejorará la pronunciación de los alumnos"','"Comprobar si el uso de canciones mejora la pronunciación"'],ans:1,exp:'La hipótesis alternativa afirma una relación entre variables. La primera es nula; la tercera es un objetivo.'},
+    {q:'¿Qué tipo de referencia APA corresponde a: Krashen, S. (1985). The input hypothesis. Pergamon.?',opts:['Artículo en revista','Libro','Capítulo de libro'],ans:1,exp:'Es una referencia de libro: Apellido, A. (AÑO). Título en cursiva. Editorial.'},
+    {q:'¿Qué sección presenta los datos sin juicios de valor ni conexión con teorías?',opts:['Discusión','Conclusiones','Resultados'],ans:2,exp:'En la sección de Resultados el investigador se limita a presentar lo que ha obtenido, sin emitir juicios de valor ni conectar con teorías.'},
+  ]},
+  q2:{qs:[
+    {q:'¿Cuál es la finalidad de la investigación práctica?',opts:['Elaborar modelos teóricos abstractos','Probar empíricamente modelos teóricos','Explicar lo que ocurre en el aula o mejorar una situación concreta'],ans:2,exp:'La investigación práctica aúna los beneficios de la básica y la aplicada, y los explota en situaciones concretas del aula.'},
+    {q:'Las estrategias implementadas en el aula y la atención dedicada a determinadas destrezas son variables…',opts:['De producto','De presagio','De proceso'],ans:2,exp:'Las variables de proceso son las relativas a los procesos didácticos en clase y a los procesos de aprendizaje del alumnado.'},
+    {q:'Un investigador quiere estudiar si diccionarios monolingües mejoran más el vocabulario que los bilingües. Algunos alumnos usan Google Translate. ¿Qué es el uso de Google Translate?',opts:['Variable independiente','Variable dependiente','Variable extraña'],ans:2,exp:'Las variables extrañas son ajenas al experimento y pueden influir en la fiabilidad de los resultados. El uso del traductor no está controlado por el investigador.'},
+    {q:'Un profesor detecta un problema en su aula, diseña un plan para mejorarlo, lo implementa y analiza los resultados. ¿Qué tipo de investigación es?',opts:['Cuantitativa experimental','Investigación-acción','Estudio de caso'],ans:1,exp:'La investigación-acción sigue las etapas: observación y detección → plan de acción → actuación → observación de resultados → reflexión.'},
+    {q:'¿Cuál es la principal diferencia entre investigación cuantitativa y cualitativa?',opts:['La cuantitativa es más subjetiva','La cuantitativa usa datos numéricos; la cualitativa interpreta y describe fenómenos','La cualitativa siempre usa grupos de control'],ans:1,exp:'La cuantitativa recoge datos numéricos analizados estadísticamente. La cualitativa interpreta y describe fenómenos sin cuantificación.'},
+    {q:'¿Qué es una variable dependiente?',opts:['La variable que el investigador manipula','El efecto de la variable independiente sobre el objeto de estudio','Una variable que no podemos controlar'],ans:1,exp:'La variable dependiente es el efecto de la variable independiente. En investigación de aula suele ser el rendimiento académico.'},
+    {q:'¿Qué caracteriza al estudio de caso?',opts:['Siempre es cualitativo','Estudia un caso aislado durante un periodo considerable (carácter longitudinal)','Siempre requiere grupo control'],ans:1,exp:'El estudio de caso se limita a estudiar un caso aislado con carácter longitudinal. No está definido por el método sino por el objeto de estudio.'},
+    {q:'¿Qué limitación tiene la investigación-acción?',opts:['Que no incluye recogida de datos empírica','Falta de validez externa: no se pueden extrapolar las conclusiones fuera del contexto','Que solo funciona con grupos grandes'],ans:1,exp:'La investigación-acción tiene falta de validez externa: la investigación se centra en un ámbito muy concreto y no es posible extrapolar las conclusiones.'},
+    {q:'¿Qué ventaja ofrece el enfoque mixto o ecléctico?',opts:['Elimina la necesidad de análisis estadístico','Integra la objetividad cuantitativa con la subjetividad cualitativa, aumentando fiabilidad y validez','Solo sirve para estudios longitudinales'],ans:1,exp:'El enfoque mixto combina métodos cualitativos y cuantitativos, supliendo las carencias de cada uno e integrando objetividad y subjetividad.'},
+    {q:'Los resultados del aprendizaje (gramática, destrezas, actitudes) son variables…',opts:['De contexto','De proceso','De producto'],ans:2,exp:'Las variables de producto son las relacionadas con los resultados obtenidos: principios, procedimientos, destrezas (listening, speaking, reading, writing) y actitudes.'},
+  ]},
+  q3:{qs:[
+    {q:'¿Cuál es la principal ventaja de la entrevista estructurada?',opts:['Permite al entrevistado dirigir la entrevista','Permite comparar las respuestas de todos los entrevistados','No requiere preparación previa'],ans:1,exp:'La entrevista estructurada cubre un tema bien definido siguiendo el mismo guion con todos los participantes, lo que facilita la comparación de respuestas.'},
+    {q:'Un entrevistador parte de un guion pero añade nuevas preguntas según las respuestas de cada informante. ¿Qué tipo de entrevista es?',opts:['Estructurada','Semi-estructurada','No estructurada'],ans:1,exp:'La entrevista semi-estructurada parte de un guion pero el entrevistador tiene libertad para introducir nuevas preguntas según las respuestas.'},
+    {q:'La pregunta "¿Has estado alguna vez en un país de habla inglesa?" en un estudio sobre exposición al inglés es una pregunta…',opts:['Introductoria','De contenido','De cierre'],ans:1,exp:'Es de contenido porque se centra directamente en el tema de investigación (experiencias y comportamientos del entrevistado).'},
+    {q:'¿Qué diferencia a la observación de la entrevista en cuanto al tipo de información que ofrece?',opts:['La observación ofrece información indirecta; la entrevista, directa','La observación ofrece información directa; la entrevista, indirecta','Ambas ofrecen el mismo tipo de información'],ans:1,exp:'La observación ofrece información DIRECTA del objeto de estudio. La entrevista proporciona información INDIRECTA basada en la experiencia del entrevistado.'},
+    {q:'Un investigador asiste a clase sin intervenir y anota lo que ocurre libremente. ¿Qué tipo de observación realiza?',opts:['Estructurada y participante','Libre y externa','Estructurada y externa'],ans:1,exp:'Es libre (no tiene ítems delimitados, el investigador decide la relevancia después) y externa (no se involucra en las actividades del aula).'},
+    {q:'¿En qué se diferencia la introspección de la retrospección?',opts:['En la introspección el sujeto habla después de la tarea; en la retrospección, durante','En la introspección el sujeto habla durante la tarea; en la retrospección, después','No hay diferencia'],ans:1,exp:'Introspección (TAP): el sujeto verbaliza DURANTE la tarea. Retrospección: el sujeto verbaliza DESPUÉS de completar la tarea.'},
+    {q:'¿De qué depende la validez de la entrevista retrospectiva?',opts:['Del número de preguntas del guion','Del intervalo de tiempo entre la tarea y la retrospección','Del número de participantes'],ans:1,exp:'La validez de la entrevista retrospectiva depende del intervalo de tiempo entre la tarea y la retrospección: cuanto más tiempo pase, menos fiables serán los recuerdos.'},
+    {q:'¿Qué técnica reúne a expertos dispersos geográficamente para alcanzar consenso mediante rondas de cuestionarios?',opts:['Grupos focales','Análisis Delphi','Entrevista semi-estructurada'],ans:1,exp:'El análisis Delphi es una técnica prospectiva para poner de acuerdo a expertos geográficamente dispersos mediante la aplicación repetida de cuestionarios.'},
+    {q:'¿Cuál es la composición recomendada para los grupos en la técnica de grupos focales?',opts:['Heterogeneidad intra-grupal y homogeneidad inter-grupal','Homogeneidad intra-grupal y heterogeneidad inter-grupal','Homogeneidad tanto intra como inter-grupal'],ans:1,exp:'Se recomienda homogeneidad INTRA-grupal (los miembros de cada grupo son similares) y heterogeneidad INTER-grupal (los grupos entre sí son distintos).'},
+    {q:'¿Cuántos grupos paralelos se recomienda como mínimo en la técnica de grupos focales?',opts:['Al menos 2 grupos','Al menos 4 o 5 grupos','Al menos 10 grupos'],ans:1,exp:'Para evitar la influencia de factores inesperados, se recomienda que cada proyecto incorpore al menos 4 o 5 grupos.'},
+  ]},
+  q4:{qs:[
+    {q:'Un cuestionario pregunta la edad, el sexo y la profesión de los encuestados. ¿Qué tipo de datos recoge?',opts:['Comportamentales','Actitudinales','Factuales'],ans:2,exp:'Los datos factuales se refieren a las características sociodemográficas: edad, sexo, profesión, nivel educacional, etc.'},
+    {q:'Un cuestionario pregunta cuántas horas semanales estudia inglés el informante. ¿Qué tipo de datos recoge?',opts:['Factuales','Comportamentales','Actitudinales'],ans:1,exp:'Los datos comportamentales proporcionan información sobre las acciones, hábitos o comportamientos del informante.'},
+    {q:'Una escala "nada satisfecho / poco satisfecho / satisfecho / muy satisfecho" es un ejemplo de…',opts:['Investigación cualitativa','Investigación mixta','Investigación cuantitativa (escala Likert)'],ans:2,exp:'Es una escala tipo Likert, instrumento cuantitativo por excelencia. Las opciones se traducen en valores numéricos que permiten el análisis estadístico.'},
+    {q:'¿Cuál es la principal ventaja del cuestionario como instrumento de investigación?',opts:['Permite preguntas muy complejas y profundas','Permite obtener gran cantidad de datos en poco tiempo y con menor coste','No requiere nivel de alfabetización de los participantes'],ans:1,exp:'Las ventajas del cuestionario son tiempo, esfuerzo y dinero: permite recabar información de muchos participantes simultáneamente con menor inversión.'},
+    {q:'Un artículo no describe su procedimiento con suficiente detalle para que otros investigadores puedan replicarlo. Supone falta de…',opts:['Validez','Fiabilidad','Generabilidad'],ans:1,exp:'La fiabilidad exige que el estudio sea replicable. Sin descripción detallada del procedimiento, otros investigadores no pueden reproducirlo.'},
+    {q:'Un investigador selecciona alumnos que cumplan requisitos concretos (nivel B1, sin estancias en el extranjero). ¿Qué tipo de muestra es?',opts:['Probabilística','Estadística','No probabilística'],ans:2,exp:'La muestra no probabilística (intencionada) implica selección deliberada de participantes que cumplan requisitos concretos para los objetivos del estudio.'},
+    {q:'Un alumno pasa de 10 a 90 puntos sobre 100 tras una intervención. Sin test estadístico, el investigador…',opts:['Puede afirmar que su tratamiento funciona, la mejora es evidente','No puede afirmar que la mejora sea significativa sin los test estadísticos pertinentes','Debería aumentar la muestra antes de concluir nada'],ans:1,exp:'Las pruebas estadísticas son imprescindibles para determinar si la mejora es estadísticamente significativa, aunque parezca evidente a simple vista.'},
+    {q:'¿Cuál es la principal diferencia entre el diseño pre-test/post-test y la encuesta?',opts:['En el pre-test/post-test no hay variables','En el pre-test/post-test el investigador altera variables; en la encuesta solo las observa','La encuesta siempre tiene grupo control'],ans:1,exp:'En los diseños experimentales (pre-test/post-test) el investigador altera una o más variables. En la encuesta solo observa las relaciones entre variables.'},
+    {q:'¿Qué ventaja ofrece incluir un grupo control en el diseño pre-test/post-test?',opts:['Permite ahorrar tiempo en la investigación','Permite verificar que las mejoras se deben al tratamiento y no a factores externos','Elimina la necesidad de análisis estadístico'],ans:1,exp:'El grupo control permite comprobar que las posibles mejoras del grupo experimental se deben al tratamiento y no a factores externos como exposición al idioma fuera del aula.'},
+    {q:'¿Qué se favorece en el diseño pre-test/post-test en detrimento de la validez situacional?',opts:['La generabilidad','La fiabilidad','La subjetividad'],ans:1,exp:'En el diseño pre-test/post-test se favorece la FIABILIDAD de los resultados en detrimento de la validez situacional, ya que se crean condiciones artificiales "de laboratorio".'},
+  ]},
+};
+
+/* ══════════════════════════════════════════
+   BANCO DE PREGUNTAS — TEST FINAL
+══════════════════════════════════════════ */
+const BANK=[
+  {q:'En un trabajo de investigación, la muestra seleccionada para el estudio se describe en…',opts:['Introducción','Metodología','Marco Teórico'],ans:1,exp:'La metodología describe con detalle la muestra (participantes), el diseño, los instrumentos y el procedimiento.'},
+  {q:'Teniendo en cuenta las fases de planificación de una investigación, ¿cuál es la secuencia más apropiada?',opts:['Revisión bibliográfica → Definición de objetivos → Diseño de la investigación','Revisión bibliográfica → Diseño → Definición de objetivos','Idea → Diseño → Revisión bibliográfica'],ans:0,exp:'La secuencia correcta: revisión bibliográfica → definición de objetivos/hipótesis → diseño de la investigación.'},
+  {q:'Si cojo una idea de un artículo de Mark Anthony de 2015 y la escribo con mis palabras, ¿cómo la cito?',opts:['(Anthony, M., 2015)','(Anthony, 2015)','No hay que citarla si está con mis palabras'],ans:1,exp:'Aunque se parafrasee, siempre hay que citar la fuente. En APA: solo apellido y año, sin inicial del nombre.'},
+  {q:'¿Cuál de las siguientes afirmaciones NO es cierta sobre las hipótesis?',opts:['La hipótesis alternativa afirma una relación entre variables','Las hipótesis deben ser observables y medibles','La hipótesis nula confirma la relación entre las variables objeto de estudio'],ans:2,exp:'Falso: la hipótesis nula NIEGA o refuta la relación entre variables. La hipótesis alternativa es la que afirma dicha relación.'},
+  {q:'Una afirmación que plantea que "el tratamiento X hará que los alumnos comprendan el presente simple antes" es un ejemplo de…',opts:['Hipótesis nula','Hipótesis alternativa','Pregunta de investigación'],ans:1,exp:'Es una hipótesis alternativa porque afirma una relación entre variables (tratamiento → mejora).'},
+  {q:'Un investigador quiere comprobar directamente el uso de la L1 en una clase de LE sin intervenir. Asiste todo un trimestre. Está aplicando…',opts:['Entrevista retrospectiva','Observación externa','Think-aloud protocol'],ans:1,exp:'Es observación EXTERNA: el investigador no se involucra en las actividades del aula, actúa como agente externo.'},
+  {q:'El investigador anterior lleva una rúbrica con categorías predefinidas según la literatura. Su observación es…',opts:['Libre','Semi-estructurada','Estructurada'],ans:2,exp:'La observación estructurada tiene un objetivo claro y categorías delimitadas de antemano.'},
+  {q:'La pregunta "¿has estado alguna vez en algún país de habla inglesa?" en un estudio sobre exposición al inglés es una pregunta…',opts:['De cierre','Introductoria','De contenido'],ans:2,exp:'Es de contenido porque se centra directamente en el tema de investigación: experiencias y comportamientos del entrevistado.'},
+  {q:'La entrevista retrospectiva puede no ser válida si…',opts:['El sujeto habla durante la tarea','Transcurre demasiado tiempo entre la tarea y la entrevista','El guion es demasiado estructurado'],ans:1,exp:'La validez de la entrevista retrospectiva depende del intervalo de tiempo entre la tarea y la retrospección.'},
+  {q:'Un investigador contrasta la opinión de expertos de varias universidades españolas sobre incrementar una hora de LE en Murcia. ¿Qué técnica es?',opts:['Grupos focales','Entrevista prospectiva','Análisis Delphi'],ans:2,exp:'El análisis Delphi reúne expertos geográficamente dispersos para alcanzar consenso mediante rondas de cuestionarios.'},
+  {q:'Uno de los inconvenientes del análisis Delphi es…',opts:['El anonimato de los participantes','Que los participantes pueden modificar sus opiniones','El proceso de selección de los especialistas'],ans:2,exp:'La selección de los expertos adecuados puede constituir un reto. El anonimato y la posibilidad de modificar opiniones son VENTAJAS, no inconvenientes.'},
+  {q:'Un cuestionario con ítems "nada satisfecho / poco satisfecho / satisfecho / muy satisfecho" es un ejemplo de investigación…',opts:['Cualitativa','Mixta','Cuantitativa'],ans:2,exp:'Es una escala tipo Likert, instrumento cuantitativo. Las opciones se traducen en valores numéricos para análisis estadístico.'},
+  {q:'Un artículo científico no describe el procedimiento con suficiente detalle. Puede suponer falta de…',opts:['Validez','Generabilidad','Fiabilidad'],ans:2,exp:'La fiabilidad exige que el estudio sea replicable. Sin descripción detallada, otros investigadores no pueden reproducirlo.'},
+  {q:'Cuando un investigador selecciona sujetos que deben cumplir requisitos concretos, hablamos de muestra…',opts:['Probabilística','No probabilística','Estadística'],ans:1,exp:'La muestra no probabilística (intencionada) implica selección deliberada de participantes que cumplan requisitos concretos.'},
+  {q:'Un alumno pasa de 10 a 90/100 tras una intervención. Sin tests estadísticos, el investigador…',opts:['Puede concluir que el tratamiento funciona, la mejora es claramente sustancial','No puede afirmar que la mejora sea significativa sin los tests estadísticos pertinentes','Debería tener una muestra mayor para concluir algo'],ans:1,exp:'Los análisis estadísticos son imprescindibles para confirmar la significatividad de una mejora, aunque parezca evidente.'},
+  {q:'El número de horas que un alumno ha estado expuesto a una app de vocabulario es un ejemplo de pregunta…',opts:['Factual','Actitudinal','Comportamental'],ans:2,exp:'Los datos comportamentales recogen información sobre acciones, hábitos o comportamientos del informante.'},
+  {q:'Las estrategias implementadas en el aula y la atención a destrezas son variables…',opts:['De producto','De presagio','De proceso'],ans:2,exp:'Las variables de proceso son relativas a los procesos didácticos en clase y a los procesos de aprendizaje del alumnado.'},
+  {q:'La investigación-acción pretende…',opts:['Mejorar la práctica educativa y generalizar las conclusiones fuera del aula','Mejorar la efectividad de la enseñanza a nivel de aula','Fomentar la enseñanza cooperativa'],ans:1,exp:'La finalidad es mejorar la efectividad de la enseñanza en un contexto concreto. Una limitación es precisamente que no se pueden generalizar las conclusiones.'},
+  {q:'Un investigador parte de un guion fijo que sigue estrictamente con cada uno de los entrevistados. La entrevista es…',opts:['Semi-estructurada','No estructurada','Estructurada'],ans:2,exp:'La entrevista estructurada sigue el mismo guion con todos los participantes, lo que facilita la comparación de respuestas.'},
+  {q:'Un profesor añade preguntas improvisadas cuando un alumno reacciona de forma inesperada. La entrevista es…',opts:['Estructurada','Semi-estructurada','No estructurada o abierta'],ans:1,exp:'La entrevista semi-estructurada parte de un guion pero permite añadir nuevas preguntas según las respuestas del entrevistado.'},
+  {q:'¿Para qué sirven las preguntas de cierre en una entrevista?',opts:['Para relajar al entrevistado al inicio','Para profundizar en el tema central','Para obtener información no contemplada en el guion'],ans:2,exp:'Las preguntas de cierre se realizan al finalizar la entrevista y permiten obtener información muy valiosa no contemplada en el guion.'},
+  {q:'¿Qué diferencia la observación de la entrevista en cuanto al tipo de información?',opts:['La observación da información indirecta; la entrevista, directa','La observación da información directa; la entrevista, indirecta','Ambas ofrecen información directa'],ans:1,exp:'La observación ofrece información DIRECTA del objeto de estudio. La entrevista proporciona información INDIRECTA basada en la experiencia del participante.'},
+  {q:'¿Cuáles son los tipos básicos de investigación según su finalidad?',opts:['Cuantitativa, cualitativa y mixta','Básica, aplicada y práctica','Experimental, no experimental y cuasi-experimental'],ans:1,exp:'Los tres tipos según su finalidad son: investigación básica (teórica), aplicada y práctica.'},
+  {q:'¿Qué caracteriza al Think-aloud protocol (TAP)?',opts:['El sujeto verbaliza sus pensamientos después de la tarea','El sujeto verbaliza sus pensamientos durante la tarea','Es un tipo de entrevista retrospectiva'],ans:1,exp:'En el TAP el sujeto verbaliza sus pensamientos A LA VEZ que realiza la tarea. Requiere instrucciones concretas y entrenamiento previo.'},
+  {q:'Un investigador estudia cómo su hijo de 2 años comienza a decir sus primeras palabras durante 4 años. Es un…',opts:['Estudio experimental','Investigación-acción','Estudio de caso longitudinal'],ans:2,exp:'Es un estudio de caso (un caso aislado) con carácter longitudinal (periodo de tiempo extenso).'},
+  {q:'¿Qué es la variable independiente en un estudio experimental?',opts:['El resultado que queremos medir','La variable que el investigador manipula para estudiar sus efectos','Una variable que no podemos controlar'],ans:1,exp:'La variable independiente es la que el investigador manipula. Se espera que produzca un cambio en la variable dependiente.'},
+  {q:'¿Qué es una variable extraña?',opts:['La variable dependiente','Una variable ajena al experimento que puede influir en la fiabilidad de los resultados','La variable que el investigador manipula'],ans:1,exp:'Las variables extrañas son ajenas al experimento y pueden influir en la fiabilidad de los resultados. No se pueden controlar.'},
+  {q:'¿Qué ventaja ofrece el diseño pre-test/post-test con grupo control?',opts:['Permite generalizar los resultados a toda la población','Permite verificar que las mejoras se deben al tratamiento y no a factores externos','Elimina la necesidad de análisis estadístico'],ans:1,exp:'El grupo control permite comprobar que las mejoras del grupo experimental se deben al tratamiento y no a exposición al idioma fuera del aula u otros factores.'},
+  {q:'¿Cuál es la composición recomendada en la técnica de grupos focales?',opts:['Heterogeneidad intra-grupal y homogeneidad inter-grupal','Homogeneidad intra-grupal y heterogeneidad inter-grupal','Homogeneidad tanto intra como inter-grupal'],ans:1,exp:'Homogeneidad intra-grupal (miembros similares dentro de cada grupo) y heterogeneidad inter-grupal (grupos distintos entre sí).'},
+  {q:'¿Cuál es la referencia APA correcta para el artículo de Ruíz Fernández, J. M. (2017) en la revista "Técnicas de innovación en el aula de idiomas", vol. 55, nº 3, pp. 25-42?',opts:['Ruíz Fernández, J. M. (2017). La relación entre el consumo de agua y la adquisición del presente simple. En Técnicas de innovación en el aula de idiomas (pp. 25–42). Número 3, volumen 55.','Ruíz Fernández, J. M. (2017). La relación entre el consumo de agua y la adquisición del presente simple. Técnicas de innovación en el aula de idiomas, 55(3), 25–42.','Ruíz Fernández, J. M. (2017). La relación entre el consumo de agua y la adquisición del presente simple. Técnicas de innovación en el aula de idiomas, 3(55), pp. 25–42.'],ans:1,exp:'Para artículos en revista impresa el formato APA es: Apellido, A. (AÑO). Título. Revista en cursiva, volumen(número), páginas. El volumen va primero.'},
+  {q:'¿Cuál es la referencia APA correcta para un capítulo de libro de Richards, K. (2008) editado por B. Esteban, pp. 103-156?',opts:['Richards, K (2008) Título capítulo. En B. Esteban (Ed.) Por mi hija ma-to (pp. 103-156). Cambridge, Cambridge University Press.','Richards, K. (2008). Título capítulo. En B. Esteban (Ed.), Por mi hija ma-to (pp. 103-156). Cambridge, UK: Cambridge University Press.','Richards, K (2008) Título capítulo. En B. Esteban (Ed.), Por mi hija ma-to (pp. 103-156). Cambridge, Cambridge University Press.'],ans:1,exp:'El formato APA para capítulo de libro incluye: punto después del apellido con inicial, coma después de (Ed.), y ciudad: editorial.'},
+  {q:'La lista de referencias del TFM debe incluir…',opts:['Todos los trabajos consultados durante la investigación','Solo los trabajos citados en el texto','Tanto los citados como los consultados'],ans:1,exp:'La lista de referencias incluye ÚNICAMENTE los trabajos citados en el texto. La bibliografía incluiría todos los consultados, pero en el TFM solo se incluye la lista de referencias.'},
+  {q:'Un docente usa un cuestionario de preguntas abiertas para comparar la exposición al inglés de alumnos de 1º y 4º ESO por género. El estudio es…',opts:['Cuantitativo, con dos variables dependientes: curso y género','Cualitativo','Mixto'],ans:1,exp:'Las preguntas abiertas dan datos cualitativos. Curso y género son VARIABLES INDEPENDIENTES (las que se usan para comparar), no dependientes.'},
+  {q:'Un docente diseña un estudio para comprobar si la lectura en voz alta mejora la pronunciación. La variable independiente es…',opts:['La pronunciación','La lectura en voz alta','El nivel de los alumnos'],ans:1,exp:'La variable independiente es la lectura en voz alta (lo que el investigador manipula/aplica). La pronunciación es la variable dependiente (el efecto que se mide).'},
+  {q:'Un investigador aplica un tratamiento a un grupo y obtiene mejora del 30% al 60%. Sin grupo control, ¿puede concluir que el tratamiento funciona?',opts:['Sí, la mejora es claramente atribuible al tratamiento','No, no puede descartar que la mejora se deba a factores externos sin grupo control','Solo si la muestra es suficientemente grande'],ans:1,exp:'Sin grupo control no se puede verificar que las mejoras se deban al tratamiento y no a factores externos como exposición al idioma fuera del aula.'},
+  {q:'¿Para qué sirve el Think-aloud protocol (TAP)?',opts:['Para obtener información retrospectiva de los sujetos','Para estudiar el nivel de ansiedad después de una tarea','Para obtener información sobre procesos mentales mientras el sujeto realiza una tarea'],ans:2,exp:'El TAP permite al investigador obtener información sobre los procesos mentales de los informantes DURANTE la realización de la tarea.'},
+  {q:'Un investigador pretende medir la corrección gramatical con una escala de autovaloración numérica. Afirmar que esto mide realmente la corrección gramatical supone falta de…',opts:['Fiabilidad','Generabilidad','Validez'],ans:2,exp:'La validez implica que el instrumento mida lo que pretende medir. Una escala de autopercepción no mide directamente la corrección gramatical.'},
+  {q:'¿Cuál de las siguientes técnicas de recopilación de datos supone una mejor inversión de tiempo?',opts:['Entrevista','Cuestionario','Pre-test/post-test'],ans:1,exp:'El cuestionario permite obtener gran cantidad de datos de muchos participantes simultáneamente, lo que supone la mejor inversión de tiempo.'},
+  {q:'En el enfoque ecléctico o mixto de investigación…',opts:['Se da prioridad a los datos cualitativos','Se combinan datos cualitativos y cuantitativos en el mismo estudio','Los datos cualitativos siempre complementan a los cuantitativos'],ans:1,exp:'El enfoque mixto o ecléctico combina métodos cualitativos y cuantitativos en el mismo estudio, supliendo las carencias de cada enfoque.'},
+  {q:'Las características individuales de los alumnos como la edad de inicio en la L2, la lengua materna o las actitudes son variables…',opts:['De contexto','De proceso','De presagio'],ans:2,exp:'Las variables de presagio son las referidas a las características individuales del alumnado y del profesorado.'},
+];
+
+/* ══════════════════════════════════════════
+   QUIZ ENGINE — por unidad
+══════════════════════════════════════════ */
+const QS={};
+
+function initQ(id){
+  const data=QUIZZES[id];
+  QS[id]={qs:shuffle([...data.qs]),idx:0,score:0,answered:false};
+  renderQ(id);
+}
+
+function renderQ(id){
+  const s=QS[id];
+  const q=s.qs[s.idx];
+  const tot=s.qs.length;
+  document.getElementById(id+'-fill').style.width=((s.idx+1)/tot*100)+'%';
+  document.getElementById(id+'-prog').textContent='Pregunta '+(s.idx+1)+' de '+tot;
+  document.getElementById(id+'-q').textContent=q.q;
+  document.getElementById(id+'-fb').classList.remove('show');
+  document.getElementById(id+'-next').disabled=true;
+  s.answered=false;
+  const opts=document.getElementById(id+'-opts');
+  opts.innerHTML='';
+  shuffle(q.opts.map((o,i)=>({text:o,orig:i}))).forEach(op=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';
+    btn.textContent=op.text;
+    btn.dataset.orig=op.orig;
+    btn.addEventListener('click',()=>answerQ(id,btn,q));
+    opts.appendChild(btn);
+  });
+}
+
+function answerQ(id,btn,q){
+  const s=QS[id];
+  if(s.answered)return;
+  s.answered=true;
+  const chosen=parseInt(btn.dataset.orig);
+  document.querySelectorAll('#'+id+'-opts .quiz-opt').forEach(b=>{
+    b.disabled=true;
+    if(parseInt(b.dataset.orig)===q.ans)b.classList.add('correct');
+  });
+  const fb=document.getElementById(id+'-fb');
+  if(chosen===q.ans){s.score++;btn.classList.add('correct');fb.innerHTML='<strong>✓ Correcto.</strong> '+q.exp;}
+  else{btn.classList.add('wrong');fb.innerHTML='<strong>✗ Incorrecto.</strong> '+q.exp;}
+  fb.classList.add('show');
+  document.getElementById(id+'-next').disabled=false;
+}
+
+function nextQ(id){
+  const s=QS[id];
+  s.idx++;
+  if(s.idx>=s.qs.length)showResultQ(id);
+  else renderQ(id);
+}
+
+function showResultQ(id){
+  const s=QS[id],tot=s.qs.length;
+  document.getElementById(id+'-q').textContent='';
+  document.getElementById(id+'-opts').innerHTML='';
+  document.getElementById(id+'-fb').classList.remove('show');
+  document.getElementById(id+'-next').style.display='none';
+  document.getElementById(id+'-fill').style.width='100%';
+  document.getElementById(id+'-prog').textContent='¡Test completado!';
+  const pct=Math.round(s.score/tot*100);
+  document.getElementById(id+'-score').textContent=s.score+'/'+tot;
+  document.getElementById(id+'-msg').textContent=pct>=90?'¡Excelente! Dominas los contenidos de esta unidad.':pct>=70?'Muy bien. Repasa los conceptos donde fallaste.':pct>=50?'Aprobado. Vuelve a las secciones con más dificultades.':'Necesitas repasar. Lee cada sección con detenimiento.';
+  document.getElementById(id+'-result').classList.add('show');
+}
+
+function restartQ(id){
+  const s=QS[id];
+  s.qs=shuffle([...s.qs]);s.idx=0;s.score=0;s.answered=false;
+  document.getElementById(id+'-result').classList.remove('show');
+  document.getElementById(id+'-next').style.display='';
+  document.getElementById(id+'-next').disabled=true;
+  renderQ(id);
+}
+
+/* ══════════════════════════════════════════
+   TEST FINAL ENGINE
+══════════════════════════════════════════ */
+let TF={mode:30,qs:[],idx:0,score:0,answered:false,failed:[],lastFailed:[],isReview:false};
+
+function selectTFMode(n){
+  TF.mode=n;
+  document.querySelectorAll('.tf-mode-opt').forEach(o=>o.classList.remove('sel'));
+  document.getElementById('tfopt-'+n).classList.add('sel');
+}
+
+function startTF(){
+  TF.isReview=false;
+  const pool=shuffle([...BANK]);
+  TF.qs=TF.mode>=BANK.length?pool:pool.slice(0,TF.mode);
+  _launchTF();
+}
+
+function startTFReview(){
+  if(TF.lastFailed.length===0)return;
+  TF.isReview=true;
+  TF.qs=shuffle([...TF.lastFailed]);
+  _launchTF();
+}
+
+function _launchTF(){
+  TF.idx=0;TF.score=0;TF.answered=false;TF.failed=[];
+  document.getElementById('tf-selector-wrap').classList.add('hidden');
+  document.getElementById('tf-result-wrap').classList.remove('active');
+  document.getElementById('tf-quiz-wrap').classList.add('active');
+  document.getElementById('tf-quiz-title').textContent=TF.isReview?'Modo repaso — preguntas falladas':'Iniciación a la Investigación en Enseñanza de Idiomas';
+  document.getElementById('tf-next').disabled=true;
+  document.getElementById('tf-next').style.display='';
+  renderTF();
+}
+
+function renderTF(){
+  const q=TF.qs[TF.idx],tot=TF.qs.length;
+  document.getElementById('tf-prog').textContent='Pregunta '+(TF.idx+1)+' de '+tot;
+  document.getElementById('tf-fill').style.width=((TF.idx+1)/tot*100)+'%';
+  document.getElementById('tf-q').textContent=q.q;
+  document.getElementById('tf-fb').classList.remove('show');
+  document.getElementById('tf-next').disabled=true;
+  TF.answered=false;
+  const opts=document.getElementById('tf-opts');
+  opts.innerHTML='';
+  shuffle(q.opts.map((o,i)=>({text:o,orig:i}))).forEach(op=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';
+    btn.textContent=op.text;
+    btn.dataset.orig=op.orig;
+    btn.addEventListener('click',()=>answerTF(btn,q));
+    opts.appendChild(btn);
+  });
+}
+
+function answerTF(btn,q){
+  if(TF.answered)return;
+  TF.answered=true;
+  const chosen=parseInt(btn.dataset.orig);
+  document.querySelectorAll('#tf-opts .quiz-opt').forEach(b=>{
+    b.disabled=true;
+    if(parseInt(b.dataset.orig)===q.ans)b.classList.add('correct');
+  });
+  const fb=document.getElementById('tf-fb');
+  if(chosen===q.ans){TF.score++;btn.classList.add('correct');fb.innerHTML='<strong>✓ Correcto.</strong> '+q.exp;}
+  else{btn.classList.add('wrong');TF.failed.push(q);fb.innerHTML='<strong>✗ Incorrecto.</strong> '+q.exp;}
+  fb.classList.add('show');
+  document.getElementById('tf-next').disabled=false;
+}
+
+function nextTF(){
+  TF.idx++;
+  if(TF.idx>=TF.qs.length)showTFResult();
+  else renderTF();
+}
+
+function showTFResult(){
+  TF.lastFailed=[...TF.failed];
+  document.getElementById('tf-quiz-wrap').classList.remove('active');
+  document.getElementById('tf-result-wrap').classList.add('active');
+  const tot=TF.qs.length,pct=Math.round(TF.score/tot*100);
+  document.getElementById('tf-result-emoji').textContent=pct>=90?'🏆':pct>=70?'😊':pct>=50?'📚':'💪';
+  document.getElementById('tf-score').textContent=pct+'%';
+  document.getElementById('tf-msg').textContent=pct>=90?'¡Excelente! Dominas toda la asignatura.':pct>=70?'Muy bien. Repasa los temas donde fallaste.':pct>=50?'Aprobado. Vuelve a estudiar las secciones débiles.':'Necesitas repasar. Estudia cada unidad con detenimiento.';
+  document.getElementById('tf-r-ok').textContent=TF.score;
+  document.getElementById('tf-r-fail').textContent=TF.failed.length;
+  document.getElementById('tf-r-total').textContent=tot;
+  const rb=document.getElementById('tf-btn-review');
+  rb.disabled=TF.failed.length===0;
+  rb.textContent='📖 Repasar fallos ('+TF.failed.length+')';
+  document.getElementById('tf-failed-list').innerHTML=TF.failed.length>0?
+    '<div class="failed-list-tf"><div class="failed-list-title">❌ Preguntas falladas ('+TF.failed.length+')</div>'+
+    TF.failed.map(q=>'<div class="failed-item-tf"><div class="failed-item-q">'+q.q+'</div><div class="failed-item-a">✓ '+q.opts[q.ans]+'</div></div>').join('')+'</div>':'';
+  updateTFReviewBtn();
+}
+
+function retryTF(){document.getElementById('tf-result-wrap').classList.remove('active');startTF();}
+
+function backToTFSelector(){
+  document.getElementById('tf-result-wrap').classList.remove('active');
+  document.getElementById('tf-quiz-wrap').classList.remove('active');
+  document.getElementById('tf-selector-wrap').classList.remove('hidden');
+  updateTFReviewBtn();
+}
+
+function updateTFReviewBtn(){
+  const btn=document.getElementById('tf-review-btn');
+  const info=document.getElementById('tf-review-info');
+  if(TF.lastFailed.length>0){
+    btn.disabled=false;
+    info.textContent='Tienes '+TF.lastFailed.length+' pregunta'+(TF.lastFailed.length>1?'s':'')+' fallada'+(TF.lastFailed.length>1?'s':'')+'. ¡Repásalas!';
+  }else{
+    btn.disabled=true;
+    info.textContent='Haz primero un test completo para ver aquí las preguntas que fallaste.';
+  }
+}
+
+/* ══════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════ */
+function switchTema(id,btn){
+  document.querySelectorAll('.tema-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tema-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('#panel-'+id+' .section').forEach(s=>s.classList.add('visible'));
+}
+
+function scrollSec(id,btn,navId){
+  document.querySelectorAll('#'+navId+' .nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const el=document.getElementById(id);
+  if(el){const top=el.getBoundingClientRect().top+window.scrollY-100;window.scrollTo({top,behavior:'smooth'});}
+}
+
+/* ══════════════════════════════════════════
+   DRAWERS
+══════════════════════════════════════════ */
+document.addEventListener('click',function(e){
+  const item=e.target.closest('.item[data-drawer]');
+  if(!item)return;
+  const did=item.dataset.drawer;
+  const drawer=document.getElementById(did);
+  if(!drawer)return;
+  const isOpen=drawer.classList.contains('open');
+  const body=item.closest('.card-body');
+  if(body){
+    body.querySelectorAll('.drawer.open').forEach(d=>d.classList.remove('open'));
+    body.querySelectorAll('.item.active').forEach(i=>i.classList.remove('active'));
+  }
+  if(!isOpen){drawer.classList.add('open');item.classList.add('active');}
+});
+
+/* ══════════════════════════════════════════
+   TOGGLE CARDS
+══════════════════════════════════════════ */
+function toggleTC(c){
+  const a=c.classList.contains('open');
+  c.closest('.toggle-grid').querySelectorAll('.tc.open').forEach(x=>x.classList.remove('open'));
+  if(!a)c.classList.add('open');
+}
+
+/* ══════════════════════════════════════════
+   FLOW ROWS
+══════════════════════════════════════════ */
+function toggleFlow(r){
+  const a=r.classList.contains('open');
+  r.closest('.flow').querySelectorAll('.flow-row.open').forEach(x=>x.classList.remove('open'));
+  if(!a)r.classList.add('open');
+}
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded',()=>{
+  initQ('q1');initQ('q2');initQ('q3');initQ('q4');
+  selectTFMode(30);
+  document.querySelectorAll('#panel-t1 .section').forEach(s=>s.classList.add('visible'));
+});
+</script>
+</body>
+</html>
